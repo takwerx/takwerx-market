@@ -67,6 +67,13 @@
       "glyph": "mapcompressor.png",
       "listed": "2026-11-12",
       "request": "https://github.com/takwerx/takwerx-market/issues/12"
+    },
+    {
+      "repo": "getdars/dars-atak-plugin",
+      "description": "Shows Remote ID drones and their pilots on the map, detected by the phone or a D.A.R.S. receiver.",
+      "glyph": "dars.png",
+      "listed": "2026-11-28",
+      "request": "https://github.com/takwerx/takwerx-market/issues/19"
     }
   ]
 }
