@@ -74,6 +74,13 @@
       "glyph": "dars.png",
       "listed": "2026-11-28",
       "request": "https://github.com/takwerx/takwerx-market/issues/19"
+    },
+    {
+      "repo": "RyanR3/MeshRelayLite",
+      "description": "Push-to-talk from inside ATAK: pick channels, dual watch, floating talk button. Needs the MeshRelay app.",
+      "glyph": "meshrelaylite.png",
+      "listed": "2026-11-29",
+      "request": "https://github.com/takwerx/takwerx-market/issues/21"
     }
   ]
 }
