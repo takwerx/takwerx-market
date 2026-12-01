@@ -81,6 +81,13 @@
       "glyph": "meshrelaylite.png",
       "listed": "2026-11-29",
       "request": "https://github.com/takwerx/takwerx-market/issues/21"
+    },
+    {
+      "repo": "RyanR3/MeshRelayTAK",
+      "description": "Full MeshRelay push-to-talk inside ATAK, no separate app needed. Use this or MeshRelay Lite, not both.",
+      "glyph": "meshrelay.png",
+      "listed": "2026-12-01",
+      "request": "https://github.com/takwerx/takwerx-market/issues/25"
     }
   ]
 }
