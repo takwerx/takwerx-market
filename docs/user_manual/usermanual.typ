@@ -3,7 +3,7 @@
 
 #show: userguide.with(
    plugin-name: "TAKwerx Market",
-   plugin-version: "1.8",
+   plugin-version: "1.9",
    platform: "ATAK",
    platform-version: "5.8.0",
 )

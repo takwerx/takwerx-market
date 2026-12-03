@@ -1,12 +1,12 @@
 # TAKwerx Market for ATAK — User Guide
 
-**Version 1.8 · takwerx**
+**Version 1.9 · takwerx**
 
-**Download TAKwerx Market 1.8** (pick the one matching your ATAK-CIV version, sideload, then load it in ATAK's Plugins manager):
+**Download TAKwerx Market 1.9** (pick the one matching your ATAK-CIV version, sideload, then load it in ATAK's Plugins manager):
 
-- **ATAK-CIV 5.6:** https://github.com/takwerx/takwerx-market/releases/download/v1.8/ATAK-Plugin-TakwerxMarket-1.8--5.6.0-civ-release.apk
-- **ATAK-CIV 5.7:** https://github.com/takwerx/takwerx-market/releases/download/v1.8/ATAK-Plugin-TakwerxMarket-1.8--5.7.0-civ-release.apk
-- **ATAK-CIV 5.8:** https://github.com/takwerx/takwerx-market/releases/download/v1.8/ATAK-Plugin-TakwerxMarket-1.8--5.8.0-civ-release.apk
+- **ATAK-CIV 5.6:** https://github.com/takwerx/takwerx-market/releases/download/v1.9/ATAK-Plugin-TakwerxMarket-1.9--5.6.0-civ-release.apk
+- **ATAK-CIV 5.7:** https://github.com/takwerx/takwerx-market/releases/download/v1.9/ATAK-Plugin-TakwerxMarket-1.9--5.7.0-civ-release.apk
+- **ATAK-CIV 5.8:** https://github.com/takwerx/takwerx-market/releases/download/v1.9/ATAK-Plugin-TakwerxMarket-1.9--5.8.0-civ-release.apk
 
 All releases: https://github.com/takwerx/takwerx-market/releases
 
@@ -207,6 +207,15 @@ downloads ATAK (about 370 MB), then its own build for the new ATAK, and checks
 both. Then two Android prompts, back to back: first the market's new build,
 then ATAK. If ATAK asks to load TAKwerx Market between the two, tap Cancel; it
 loads after the restart. Do not cancel the ATAK install once it starts.
+
+**The first time, Android asks to allow installs from ATAK.** The market opens
+that Android screen for you. Switch on **Allow from this source**, then press
+Back. The update goes on by itself, with the same file, nothing downloads
+twice. If you press Back without allowing it, or an install does not finish,
+the ATAK row says **Install did not finish. Tap Try again.** after about a
+minute. Tap Try again and the market asks again. (Before 1.9 this case left the
+row on *Installing…* until you closed and reopened ATAK. If a phone is still on
+an older market, do that once and tap Update again.)
 
 ATAK comes back on the new version. Open the market: every plugin you had is
 listed as *built for 5.7.0.CIV → 5.8.0.CIV*, and **Update all** moves them over
