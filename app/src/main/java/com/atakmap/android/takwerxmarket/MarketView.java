@@ -7,6 +7,12 @@ import android.content.DialogInterface;
 import android.content.Intent;
 import android.content.IntentFilter;
 import android.content.SharedPreferences;
+import android.net.Uri;
+import android.os.Build;
+import android.os.Handler;
+import android.os.Looper;
+import android.os.SystemClock;
+import android.provider.Settings;
 import android.preference.PreferenceManager;
 import android.text.SpannableStringBuilder;
 import android.text.Spanned;
@@ -158,9 +164,161 @@ public class MarketView implements MarketAdapter.ActionListener {
     private static final long INSTALL_WAIT_MS = 90_000;
 
     private void clearInstalling() {
+        stopWatch();
         installing = null;
         adapter.setDownloading(null, 0);
         startNext();
+    }
+
+    // ---- First install step of an ATAK update (ops #1683) -------------------
+    //
+    // See InstallWatch for the why. In short: do not hand the file to Android
+    // while it will refuse with "install unknown apps" (Android then abandons
+    // the session after Allow and Back, and tells nobody); open the Allow
+    // screen ourselves and hand the file over when the permission turns on;
+    // and after 60 s of silence say so on the row and offer Try again.
+
+    private InstallWatch watch;
+    /** The verified file being (or about to be) installed, and the row it belongs to. */
+    private java.io.File watchedApk;
+    private String watchedRow;
+    /** What the status line says while the file is with Android. */
+    private String watchedText;
+    private boolean disposed;
+    /** Not the pane's own View.postDelayed: that waits for the pane to be on screen, and a closed pane must still count its 60 s. */
+    private final Handler ui = new Handler(Looper.getMainLooper());
+
+    private final Runnable watchTick = new Runnable() {
+        @Override
+        public void run() {
+            if (watch == null || disposed)
+                return;
+            applyWatch(watch.tick(SystemClock.elapsedRealtime(), canInstallFromHere(),
+                    atakInFront()));
+            if (watch != null && watch.needsPolling())
+                ui.postDelayed(this, 1000);
+        }
+    };
+
+    /** Does Android let ATAK install apps right now? True where the question does not exist (before Android 8). */
+    private boolean canInstallFromHere() {
+        if (Build.VERSION.SDK_INT < 26)
+            return true;
+        try {
+            return hostContext.getPackageManager().canRequestPackageInstalls();
+        } catch (Throwable t) {
+            Log.d(TAG, "could not read the install permission: " + t);
+            return true;        // unknown: behave as before this check existed
+        }
+    }
+
+    /**
+     * Is ATAK's own window the one in front of the operator right now? Asked of
+     * the map view, so it holds with the Market pane open or closed. False while
+     * Android's Settings or installer screen is on top, or an ATAK dialog has
+     * the focus; the hand-over then waits a moment.
+     */
+    private boolean atakInFront() {
+        try {
+            com.atakmap.android.maps.MapView mv = com.atakmap.android.maps.MapView.getMapView();
+            if (mv != null)
+                return mv.hasWindowFocus();
+        } catch (Throwable t) {
+            Log.d(TAG, "map view not reachable: " + t);
+        }
+        try {
+            return root.hasWindowFocus();
+        } catch (Throwable t) {
+            return true;
+        }
+    }
+
+    /** Begin the first install step for {@code apk}, shown on the row of {@code row}. */
+    private void startInstallStep(String row, java.io.File apk, String text) {
+        stopWatch();
+        watchedRow = row;
+        watchedApk = apk;
+        watchedText = text;
+        watch = new InstallWatch();
+        beginWatch();
+    }
+
+    private void beginWatch() {
+        ui.removeCallbacks(watchTick);
+        applyWatch(watch.begin(SystemClock.elapsedRealtime(), canInstallFromHere()));
+        if (watch != null)
+            ui.postDelayed(watchTick, 1000);
+    }
+
+    private void applyWatch(InstallWatch.Action action) {
+        if (action != InstallWatch.Action.NONE)
+            Log.d(TAG, "install step: " + action + " (can install from ATAK: "
+                    + canInstallFromHere() + ")");
+        switch (action) {
+            case OPEN_SETTINGS:
+                adapter.setInstalling(watchedRow);
+                statusView.setText("Allow ATAK to install apps in the screen that opens, then"
+                        + " press Back. The update continues by itself.");
+                try {
+                    Intent i = new Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES,
+                            Uri.parse("package:" + hostContext.getPackageName()));
+                    i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+                    hostContext.startActivity(i);
+                } catch (Throwable t) {
+                    // No such screen on this phone: do what the market always
+                    // did. Android asks in its own way.
+                    Log.w(TAG, "Allow screen did not open: " + t);
+                    watch.allowScreenUnavailable(SystemClock.elapsedRealtime());
+                    handWatchedFile();
+                }
+                break;
+            case HAND_OVER:
+                adapter.setInstalling(watchedRow);
+                handWatchedFile();
+                break;
+            case STALLED:
+                adapter.setStalled(watchedRow);
+                statusView.setText("Install did not finish. Tap Try again on the ATAK row.");
+                break;
+            default:
+                break;
+        }
+    }
+
+    private void handWatchedFile() {
+        if (watchedApk == null)
+            return;
+        adapter.setInstalling(watchedRow);
+        statusView.setText(watchedText);
+        try {
+            ApkInstaller.handToInstaller(hostContext, watchedApk);
+        } catch (Exception e) {
+            // Nothing is installed by waiting, so give up cleanly: the verified
+            // file and the ATAK step behind it go, as they always did here.
+            if (pendingAtakApk != null) {
+                ApkInstaller.discard(pendingAtakApk);
+                pendingAtakApk = null;
+            }
+            ApkInstaller.discard(watchedApk);
+            clearInstalling();
+            statusView.setText("Could not start the installer: " + e.getMessage());
+        }
+    }
+
+    private void stopWatch() {
+        watch = null;
+        watchedApk = null;
+        watchedRow = null;
+        ui.removeCallbacks(watchTick);
+    }
+
+    /** "Try again" on a row that said the install did not finish. True when this tap was that. */
+    private boolean retryStalledInstall(MarketEntry entry) {
+        if (watch == null || watchedApk == null || !watch.isStalled()
+                || !entry.packageName.equals(watchedRow))
+            return false;
+        beginWatch();
+        return true;
     }
 
     private void startNext() {
@@ -484,14 +642,8 @@ public class MarketView implements MarketAdapter.ActionListener {
                             // to Android; it dies in the replace and comes back.
                             installing = hostContext.getPackageName();
                             adapter.setInstalling(atak.packageName);
-                            statusView.setText("Handing ATAK to Android\u2026");
-                            try {
-                                ApkInstaller.handToInstaller(hostContext, atakFile);
-                            } catch (Exception e) {
-                                ApkInstaller.discard(atakFile);
-                                clearInstalling();
-                                statusView.setText("Could not start the installer: " + e.getMessage());
-                            }
+                            startInstallStep(atak.packageName, atakFile,
+                                    "Handing ATAK to Android\u2026");
                             return;
                         }
                         // Step one: the market's own new build. Step two runs
@@ -500,25 +652,19 @@ public class MarketView implements MarketAdapter.ActionListener {
                         pendingTargetApi = targetApi;
                         installing = marketEntry.packageName;
                         adapter.setInstalling(atak.packageName);
-                        statusView.setText("Installing TAKwerx Market for ATAK "
-                                + MarketEntry.atakOf(targetApi) + ", then ATAK\u2026");
-                        try {
-                            ApkInstaller.handToInstaller(hostContext, marketFile);
-                        } catch (Exception e) {
-                            pendingAtakApk = null;
-                            ApkInstaller.discard(atakFile);
-                            clearInstalling();
-                            statusView.setText("Could not start the installer: " + e.getMessage());
-                            return;
-                        }
-                        // No clock on this step. On a phone that has never sideloaded
-                        // from ATAK, Android's "install unknown apps" permission plus
-                        // Play Protect took over two minutes on the S21 (2026-09-03),
+                        startInstallStep(atak.packageName, marketFile,
+                                "Installing TAKwerx Market for ATAK "
+                                        + MarketEntry.atakOf(targetApi) + ", then ATAK\u2026");
+                        // No timer here may discard anything. On a phone that has never
+                        // sideloaded from ATAK, Android's "install unknown apps" permission
+                        // plus Play Protect took over two minutes on the S21 (2026-09-03),
                         // and a 90 s timer here threw the verified ATAK away thirty
                         // seconds before the market build landed, leaving a 5.7 market
                         // on a 5.6 ATAK. The file waits for package-added or the stop
                         // hook; if neither ever comes, purgeDownloads() clears it at
                         // the next ATAK start. Nothing is installed by waiting.
+                        // The InstallWatch started above only changes the words on the
+                        // row after 60 s (and offers Try again); it keeps the file.
                     }
                 });
             }
@@ -586,7 +732,15 @@ public class MarketView implements MarketAdapter.ActionListener {
         if (atak == null)
             return;
         pendingAtakApk = null;
+        stopWatch();                 // step one landed: nothing left to watch for
         installing = hostContext.getPackageName();
+        try {
+            // A row that had said "Install did not finish" while the market
+            // build was still on its way is back to work now.
+            adapter.setInstalling(hostContext.getPackageName());
+        } catch (Exception ignored) {
+            // the view may already be gone
+        }
 
         // ATAK decides what to load at start from "shouldLoad-<package>", and
         // it set ours to false a moment ago when it unloaded us for the replace
@@ -627,6 +781,8 @@ public class MarketView implements MarketAdapter.ActionListener {
 
     /** Called when the plugin stops. Leaving these registered leaks them. */
     public void dispose() {
+        disposed = true;
+        stopWatch();
         // When the market is replacing ITSELF, ATAK unloads this copy and this
         // pane stays on screen, frozen on "Installing…", because nothing is
         // left to repaint it -- measured on the Note 20, 2026-09-03. Say what
@@ -821,6 +977,10 @@ public class MarketView implements MarketAdapter.ActionListener {
     @Override
     public void onInstall(final MarketEntry entry) {
         if (busy)
+            return;
+        // "Try again" on an ATAK row whose install did not finish: the verified
+        // file is still held, so hand it over again, no second download.
+        if (retryStalledInstall(entry))
             return;
         if (entry.isAtak()) {
             confirmAtakUpgrade(entry);

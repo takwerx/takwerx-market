@@ -72,6 +72,22 @@ public class MarketAdapter extends BaseAdapter {
     public void setInstalling(String packageName) {
         this.installingPackage = packageName;
         this.downloadingPackage = null;
+        this.stalledPackage = null;
+        notifyDataSetChanged();
+    }
+
+    /** Package whose install got no word from Android for a minute, or null. */
+    private String stalledPackage;
+
+    /**
+     * Sixty seconds with no word from Android (ops #1683). The row stops
+     * claiming "Installing..." and offers Try again. The verified file is still
+     * held by the pane, so an install that finishes late is still picked up.
+     */
+    public void setStalled(String packageName) {
+        this.stalledPackage = packageName;
+        this.installingPackage = null;
+        this.downloadingPackage = null;
         notifyDataSetChanged();
     }
 
@@ -82,6 +98,7 @@ public class MarketAdapter extends BaseAdapter {
     public void setDownloading(String packageName, int percent) {
         this.downloadingPackage = packageName;
         this.downloadPercent = percent;
+        this.stalledPackage = null;
         if (packageName == null)
             this.installingPackage = null;
         notifyDataSetChanged();
@@ -269,6 +286,16 @@ public class MarketAdapter extends BaseAdapter {
             progress.setIndeterminate(true);
             action.setEnabled(false);
             action.setVisibility(View.INVISIBLE);
+        } else if (e.packageName.equals(stalledPackage)) {
+            // No word from Android for a minute (ops #1683). Say so plainly,
+            // and let the operator ask again; the verified file is kept.
+            status.setText("Install did not finish. Tap Try again.");
+            status.setTextColor(AMBER);
+            desc.setVisibility(View.GONE);
+            progress.setVisibility(View.GONE);
+            action.setText("Try again");
+            action.setEnabled(true);
+            action.setVisibility(View.VISIBLE);
         } else if (downloading) {
             // Overrides whatever the switch just wrote. A bar alone is not
             // enough: three megabytes on a good connection is gone in about a
