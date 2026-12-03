@@ -60,6 +60,34 @@
       "description": "Live readings from a Kestrel 5500FWL fire weather meter on the map, shared with your team.",
       "glyph": "kestrelwx.png",
       "listed": "2026-10-31"
+    },
+    {
+      "repo": "AM-Ripple2/map-compressor",
+      "description": "Shrink large drone orthomosaics into small, see-through map overlays.",
+      "glyph": "mapcompressor.png",
+      "listed": "2026-11-12",
+      "request": "https://github.com/takwerx/takwerx-market/issues/12"
+    },
+    {
+      "repo": "getdars/dars-atak-plugin",
+      "description": "Shows Remote ID drones and their pilots on the map, detected by the phone or a D.A.R.S. receiver.",
+      "glyph": "dars.png",
+      "listed": "2026-11-28",
+      "request": "https://github.com/takwerx/takwerx-market/issues/19"
+    },
+    {
+      "repo": "RyanR3/MeshRelayLite",
+      "description": "Push-to-talk from inside ATAK: pick channels, dual watch, floating talk button. Needs the MeshRelay app.",
+      "glyph": "meshrelaylite.png",
+      "listed": "2026-11-29",
+      "request": "https://github.com/takwerx/takwerx-market/issues/21"
+    },
+    {
+      "repo": "RyanR3/MeshRelayTAK",
+      "description": "Full MeshRelay push-to-talk inside ATAK, no separate app needed. Use this or MeshRelay Lite, not both.",
+      "glyph": "meshrelay.png",
+      "listed": "2026-12-01",
+      "request": "https://github.com/takwerx/takwerx-market/issues/25"
     }
   ]
 }
