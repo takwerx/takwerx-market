@@ -309,6 +309,9 @@ def getCommandFlavor() {
 
 dependencies {
     implementation fileTree(dir: 'libs', include: '*.jar')
+    // Unit tests of the plain-Java decisions (InstallWatchTest). The plugin's
+    // own code needs ATAK, so only classes with no Android types are tested here.
+    testImplementation 'junit:junit:4.13.2'
 }
 
 configurations.all {
