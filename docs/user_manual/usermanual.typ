@@ -3,7 +3,7 @@
 
 #show: userguide.with(
    plugin-name: "TAKwerx Market",
-   plugin-version: "1.9",
+   plugin-version: "1.10",
    platform: "ATAK",
    platform-version: "5.8.0",
 )
@@ -237,9 +237,15 @@ is restarted, so the new market is on the phone but not yet the one running.
   Back. The update goes on by itself with the same file; nothing downloads
   twice. If you press Back without allowing it, or an install does not finish,
   the ATAK row says *Install did not finish. Tap Try again.* after about a
-  minute. Tap *Try again* and the market asks again. (Before 1.9 this case left
+  minute. Tap *Try again* and the market asks again. (Before 1.10 this case left
   the row on *Installing\...* until you closed and reopened ATAK. If a device is
   still on an older market, do that once and tap *Update* again.)
+
+  If the market says the device's ATAK is a later build, Android will not
+  install the offered ATAK over it, even when its version number is higher.
+  ATAK's build number is the date it was built, and some Play Store builds are
+  newer than the tak.gov release. Update that ATAK from where it came from. The
+  market says so before it downloads anything.
 
   ATAK comes back on the new version. Open the market: every plugin you had
   is listed as built for the old ATAK, and *Update all* moves them over one

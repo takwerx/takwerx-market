@@ -123,6 +123,16 @@ public final class ApkInstaller {
     public static Fetched fetchAndVerify(Context hostContext, String baseUrl,
             MarketEntry entry, MarketHttp.Progress progress) {
 
+        // ATAK's catalog row carries the file's own versionCode, so a refusal
+        // Android would give is known before 370 MB come down (ops #1683).
+        // Plugins are checked after the download only: their catalog column
+        // held 1 for every build before 2026-09-06 and proves nothing.
+        if (entry.isAtak() && entry.revision > 0) {
+            String early = downgradeRefusal(hostContext, entry, entry.version, entry.revision);
+            if (early != null)
+                return new Fetched(null, new Result(false, early));
+        }
+
         File dir = downloadDir(hostContext);
         if (!dir.exists() && !dir.mkdirs())
             return new Fetched(null, new Result(false, "Could not create the download folder"));
@@ -216,6 +226,13 @@ public final class ApkInstaller {
                         + entry.label + " (it is "
                         + (pi == null ? "unreadable" : pi.packageName) + "), so it was not installed."));
             }
+            // Android refuses a lower versionCode and, through ACTION_VIEW,
+            // tells nobody: the row would say Installing for good (ops #1683).
+            String down = downgradeRefusal(hostContext, entry, pi.versionName, versionCodeOf(pi));
+            if (down != null) {
+                delete(apk);
+                return new Fetched(null, new Result(false, down));
+            }
             if (entry.isAtak()) {
                 // This code runs inside ATAK, so ATAK's own row always has an
                 // installed version. A null here means the row is not really
@@ -277,6 +294,43 @@ public final class ApkInstaller {
      * The cost is blindness to cancel: nothing says the operator backed out. The
      * pane watches the package broadcast for success and times out otherwise.
      */
+    /** Null when Android will take a file with this versionCode; else why not. */
+    static String downgradeRefusal(Context hostContext, MarketEntry entry,
+            String fileVersion, long fileCode) {
+        long installedCode = -1;
+        String installedVersion = null;
+        try {
+            android.content.pm.PackageInfo here = hostContext.getPackageManager()
+                    .getPackageInfo(entry.packageName, 0);
+            installedCode = versionCodeOf(here);
+            installedVersion = here.versionName;
+        } catch (android.content.pm.PackageManager.NameNotFoundException e) {
+            return null;            // not installed: nothing to be older than
+        } catch (Exception e) {
+            Log.d(TAG, "could not read the installed version of " + entry.packageName + ": " + e);
+            return null;            // unknown: behave as before this check existed
+        }
+        DowngradeGate.Kind kind = entry.isAtak() ? DowngradeGate.Kind.ATAK
+                : entry.packageName.equals(MARKET_PACKAGE) ? DowngradeGate.Kind.MARKET
+                : DowngradeGate.Kind.PLUGIN;
+        String why = DowngradeGate.refusal(kind, entry.label, fileVersion, fileCode,
+                installedVersion, installedCode);
+        if (why != null)
+            Log.w(TAG, "downgrade refused for " + entry.packageName + ": file " + fileCode
+                    + " < installed " + installedCode);
+        return why;
+    }
+
+    /** This market's own package; its build for a new ATAK is the first step of an ATAK update. */
+    static final String MARKET_PACKAGE = "com.atakmap.android.takwerxmarket.plugin";
+
+    @SuppressWarnings("deprecation")
+    static long versionCodeOf(android.content.pm.PackageInfo pi) {
+        if (android.os.Build.VERSION.SDK_INT >= 28)
+            return pi.getLongVersionCode();
+        return pi.versionCode;
+    }
+
     public static void handToInstaller(Context hostContext, File apk) {
         Intent i = new Intent(Intent.ACTION_VIEW);
         i.setDataAndType(contentUri(hostContext, apk),

@@ -1,10 +1,10 @@
 ATAK Plugin — TAKwerx Market
 
-**Download TAKwerx Market 1.9** (pick the one matching your ATAK-CIV version, sideload, then load it in ATAK's Plugins manager):
+**Download TAKwerx Market 1.10** (pick the one matching your ATAK-CIV version, sideload, then load it in ATAK's Plugins manager):
 
-- **ATAK-CIV 5.6:** https://github.com/takwerx/takwerx-market/releases/download/v1.9/ATAK-Plugin-TakwerxMarket-1.9--5.6.0-civ-release.apk
-- **ATAK-CIV 5.7:** https://github.com/takwerx/takwerx-market/releases/download/v1.9/ATAK-Plugin-TakwerxMarket-1.9--5.7.0-civ-release.apk
-- **ATAK-CIV 5.8:** https://github.com/takwerx/takwerx-market/releases/download/v1.9/ATAK-Plugin-TakwerxMarket-1.9--5.8.0-civ-release.apk
+- **ATAK-CIV 5.6:** https://github.com/takwerx/takwerx-market/releases/download/v1.10/ATAK-Plugin-TakwerxMarket-1.10--5.6.0-civ-release.apk
+- **ATAK-CIV 5.7:** https://github.com/takwerx/takwerx-market/releases/download/v1.10/ATAK-Plugin-TakwerxMarket-1.10--5.7.0-civ-release.apk
+- **ATAK-CIV 5.8:** https://github.com/takwerx/takwerx-market/releases/download/v1.10/ATAK-Plugin-TakwerxMarket-1.10--5.8.0-civ-release.apk
 
 All releases: https://github.com/takwerx/takwerx-market/releases
 
@@ -58,14 +58,18 @@ links at https://takwerx.github.io/takwerx-market/ (rebuilt from the live catalo
 _________________________________________________________________
 STATUS
 
-Version 1.9: updating ATAK no longer sticks on "Installing…" on a phone that
-has never let ATAK install apps. Android asks to allow installs from ATAK the
+Version 1.10: updating ATAK no longer sticks on "Installing…". This hit the
+Play Store ATAK most, because a Play Store install has never let ATAK install
+apps. Android asks to allow installs from ATAK the
 first time, and after that screen it dropped the install without a word, so the
 ATAK row stayed on "Installing…" until ATAK was restarted. The market now opens
 that Allow screen first, waits until you are back in ATAK, and then hands over
 the same checked file. If an install still does not finish, the row says
 "Install did not finish. Tap Try again." after 60 seconds and keeps the file
-(a slow install, 2 minutes on a Galaxy S21, still finishes by itself).
+(a slow install, 2 minutes on a Galaxy S21, still finishes by itself). And the
+market now checks, before it hands anything to Android, that the file is not an
+older build than the one on the device. Android refuses an older build without
+saying so; the market now says it in words instead of waiting.
 
 Version 1.8: a phone with vector tile packages (Map Depot's public-lands maps)
 can update to ATAK 5.8.0.5. The TAK Product Center fixed the 5.8.0.4 start-up

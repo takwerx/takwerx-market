@@ -1,12 +1,12 @@
 # TAKwerx Market for ATAK — User Guide
 
-**Version 1.9 · takwerx**
+**Version 1.10 · takwerx**
 
-**Download TAKwerx Market 1.9** (pick the one matching your ATAK-CIV version, sideload, then load it in ATAK's Plugins manager):
+**Download TAKwerx Market 1.10** (pick the one matching your ATAK-CIV version, sideload, then load it in ATAK's Plugins manager):
 
-- **ATAK-CIV 5.6:** https://github.com/takwerx/takwerx-market/releases/download/v1.9/ATAK-Plugin-TakwerxMarket-1.9--5.6.0-civ-release.apk
-- **ATAK-CIV 5.7:** https://github.com/takwerx/takwerx-market/releases/download/v1.9/ATAK-Plugin-TakwerxMarket-1.9--5.7.0-civ-release.apk
-- **ATAK-CIV 5.8:** https://github.com/takwerx/takwerx-market/releases/download/v1.9/ATAK-Plugin-TakwerxMarket-1.9--5.8.0-civ-release.apk
+- **ATAK-CIV 5.6:** https://github.com/takwerx/takwerx-market/releases/download/v1.10/ATAK-Plugin-TakwerxMarket-1.10--5.6.0-civ-release.apk
+- **ATAK-CIV 5.7:** https://github.com/takwerx/takwerx-market/releases/download/v1.10/ATAK-Plugin-TakwerxMarket-1.10--5.7.0-civ-release.apk
+- **ATAK-CIV 5.8:** https://github.com/takwerx/takwerx-market/releases/download/v1.10/ATAK-Plugin-TakwerxMarket-1.10--5.8.0-civ-release.apk
 
 All releases: https://github.com/takwerx/takwerx-market/releases
 
@@ -213,9 +213,15 @@ that Android screen for you. Switch on **Allow from this source**, then press
 Back. The update goes on by itself, with the same file, nothing downloads
 twice. If you press Back without allowing it, or an install does not finish,
 the ATAK row says **Install did not finish. Tap Try again.** after about a
-minute. Tap Try again and the market asks again. (Before 1.9 this case left the
-row on *Installing…* until you closed and reopened ATAK. If a phone is still on
+minute. Tap Try again and the market asks again. (Before 1.10 this case left the
+row on *Installing…* until you closed and reopened ATAK. If a device is still on
 an older market, do that once and tap Update again.)
+
+**If the market says the device's ATAK is a later build**, Android will not
+install the offered ATAK over it, even when its version number is higher. ATAK's
+build number is the date it was built, and some Play Store builds are newer than
+the tak.gov release. Update that ATAK from where it came from. The market says so
+before it downloads anything.
 
 ATAK comes back on the new version. Open the market: every plugin you had is
 listed as *built for 5.7.0.CIV → 5.8.0.CIV*, and **Update all** moves them over
