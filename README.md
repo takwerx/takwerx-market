@@ -1,10 +1,10 @@
 ATAK Plugin — TAKwerx Market
 
-**Download TAKwerx Market 1.11** (pick the one matching your ATAK-CIV version, sideload, then load it in ATAK's Plugins manager):
+**Download TAKwerx Market 1.12** (pick the one matching your ATAK-CIV version, sideload, then load it in ATAK's Plugins manager):
 
-- **ATAK-CIV 5.6:** https://github.com/takwerx/takwerx-market/releases/download/v1.11/ATAK-Plugin-TakwerxMarket-1.11--5.6.0-civ-release.apk
-- **ATAK-CIV 5.7:** https://github.com/takwerx/takwerx-market/releases/download/v1.11/ATAK-Plugin-TakwerxMarket-1.11--5.7.0-civ-release.apk
-- **ATAK-CIV 5.8:** https://github.com/takwerx/takwerx-market/releases/download/v1.11/ATAK-Plugin-TakwerxMarket-1.11--5.8.0-civ-release.apk
+- **ATAK-CIV 5.6:** https://github.com/takwerx/takwerx-market/releases/download/v1.12/ATAK-Plugin-TakwerxMarket-1.12--5.6.0-civ-release.apk
+- **ATAK-CIV 5.7:** https://github.com/takwerx/takwerx-market/releases/download/v1.12/ATAK-Plugin-TakwerxMarket-1.12--5.7.0-civ-release.apk
+- **ATAK-CIV 5.8:** https://github.com/takwerx/takwerx-market/releases/download/v1.12/ATAK-Plugin-TakwerxMarket-1.12--5.8.0-civ-release.apk
 
 All releases: https://github.com/takwerx/takwerx-market/releases
 
@@ -57,6 +57,15 @@ links at https://takwerx.github.io/takwerx-market/ (rebuilt from the live catalo
 
 _________________________________________________________________
 STATUS
+
+Version 1.12: the words on an old market pane stay true. 1.11 cleared the old
+pane down to one line, but when the market was reinstalled from outside the
+line said "TAKwerx Market was unloaded", and it stayed on screen after ATAK
+had loaded the market again. Those words cannot change once the old copy is
+gone, so they now say only what happened and what to do: "TAKwerx Market
+updated. Press Back, then open the market again." after the market updates
+itself, and "This pane is out of date. Press Back, then open the market
+again." for any other unload, such as an MDM push.
 
 Version 1.11: when the market updates itself, the pane that was open no
 longer shows a list that is out of date. ATAK loads the new market and the

@@ -814,12 +814,11 @@ public class MarketView implements MarketAdapter.ActionListener {
         // with nothing left to repaint it: frozen on "Installing..." on the
         // Note 20 (2026-09-03), and on the S21+ (2026-12-04) its own row read
         // "Installed 1.10 - UNLOADED" while ATAK had already loaded 1.10. So
-        // the list goes, and one line says what to do.
+        // the list goes, and one line says what to do, in words that stay
+        // true after this copy is gone (StaleNotice).
         boolean replacedItself = installing != null
                 && installing.equals(pluginContext.getPackageName());
-        showStale(replacedItself
-                ? "TAKwerx Market updated. Close this pane and open it again."
-                : "TAKwerx Market was unloaded. Close this pane.");
+        showStale(StaleNotice.text(replacedItself));
         // Unloaded mid-upgrade is expected: ATAK unloads a plugin whose package
         // is being replaced. Finish the job on the way out -- but only if the
         // market's build for the new ATAK really landed. dispose() also runs

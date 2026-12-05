@@ -1,12 +1,12 @@
 # TAKwerx Market for ATAK — User Guide
 
-**Version 1.11 · takwerx**
+**Version 1.12 · takwerx**
 
-**Download TAKwerx Market 1.11** (pick the one matching your ATAK-CIV version, sideload, then load it in ATAK's Plugins manager):
+**Download TAKwerx Market 1.12** (pick the one matching your ATAK-CIV version, sideload, then load it in ATAK's Plugins manager):
 
-- **ATAK-CIV 5.6:** https://github.com/takwerx/takwerx-market/releases/download/v1.11/ATAK-Plugin-TakwerxMarket-1.11--5.6.0-civ-release.apk
-- **ATAK-CIV 5.7:** https://github.com/takwerx/takwerx-market/releases/download/v1.11/ATAK-Plugin-TakwerxMarket-1.11--5.7.0-civ-release.apk
-- **ATAK-CIV 5.8:** https://github.com/takwerx/takwerx-market/releases/download/v1.11/ATAK-Plugin-TakwerxMarket-1.11--5.8.0-civ-release.apk
+- **ATAK-CIV 5.6:** https://github.com/takwerx/takwerx-market/releases/download/v1.12/ATAK-Plugin-TakwerxMarket-1.12--5.6.0-civ-release.apk
+- **ATAK-CIV 5.7:** https://github.com/takwerx/takwerx-market/releases/download/v1.12/ATAK-Plugin-TakwerxMarket-1.12--5.7.0-civ-release.apk
+- **ATAK-CIV 5.8:** https://github.com/takwerx/takwerx-market/releases/download/v1.12/ATAK-Plugin-TakwerxMarket-1.12--5.8.0-civ-release.apk
 
 All releases: https://github.com/takwerx/takwerx-market/releases
 
@@ -177,8 +177,12 @@ the market updates ATAK, you do not: it puts its own new build on first.
 The market also updates itself. When a new market is out it is a row like any
 other; Update replaces it and ATAK loads the new one. The pane you are
 looking at belonged to the old copy, so it clears its list and says only
-"TAKwerx Market updated. Close this pane and open it again." Do that. If the
-market then looks the same as before, quit and reopen ATAK once.
+"TAKwerx Market updated. Press Back, then open the market again." Do that. If
+the market then looks the same as before, quit and reopen ATAK once.
+
+If the market is updated or unloaded some other way while its pane is open (an
+MDM push, or TAK Package Mgmt), the pane says "This pane is out of date. Press
+Back, then open the market again."
 
 ### Updating ATAK itself
 

@@ -157,8 +157,11 @@ elevation and cameras are still there for the next install.
 
 The market updates itself the same way, as a row of its own. The open pane
 belonged to the old copy, so it clears its list and says only *TAKwerx Market
-updated. Close this pane and open it again.* Do that. If the market then looks
-the same as before, quit and reopen ATAK once.
+updated. Press Back, then open the market again.* Do that. If the market then
+looks the same as before, quit and reopen ATAK once. If the market is updated
+or unloaded some other way while its pane is open (an MDM push, or TAK Package
+Mgmt), the pane says *This pane is out of date. Press Back, then open the
+market again.*
 ]
 
 #tak-slide[
