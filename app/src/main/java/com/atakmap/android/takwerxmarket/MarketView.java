@@ -779,22 +779,47 @@ public class MarketView implements MarketAdapter.ActionListener {
         }
     }
 
+    /**
+     * Leaves only {@code text} on a pane this copy can no longer update: no
+     * list, no buttons, nothing that can read as current.
+     */
+    private void showStale(final String text) {
+        Runnable r = new Runnable() {
+            @Override
+            public void run() {
+                try {
+                    adapter.setDownloading(null, 0);
+                    root.findViewById(R.id.market_list).setVisibility(View.GONE);
+                    refresh.setVisibility(View.GONE);
+                    updateAll.setVisibility(View.GONE);
+                    footnote.setVisibility(View.GONE);
+                    statusView.setText(text);
+                } catch (Exception ignored) {
+                    // the view may already be gone; nothing to say then
+                }
+            }
+        };
+        if (Looper.myLooper() == Looper.getMainLooper())
+            r.run();
+        else
+            new Handler(Looper.getMainLooper()).post(r);
+    }
+
     /** Called when the plugin stops. Leaving these registered leaks them. */
     public void dispose() {
         disposed = true;
         stopWatch();
-        // When the market is replacing ITSELF, ATAK unloads this copy and this
-        // pane stays on screen, frozen on "Installing…", because nothing is
-        // left to repaint it -- measured on the Note 20, 2026-09-03. Say what
-        // to do instead, on the way out.
-        if (installing != null && installing.equals(pluginContext.getPackageName())) {
-            try {
-                adapter.setDownloading(null, 0);
-                statusView.setText("TAKwerx Market updated. Close this pane and open it again.");
-            } catch (Exception ignored) {
-                // the view may already be gone; nothing to say then
-            }
-        }
+        // ATAK unloads this copy when the market replaces itself, and when it
+        // is unloaded or reinstalled from outside. The pane stays on screen
+        // with nothing left to repaint it: frozen on "Installing..." on the
+        // Note 20 (2026-09-03), and on the S21+ (2026-12-04) its own row read
+        // "Installed 1.10 - UNLOADED" while ATAK had already loaded 1.10. So
+        // the list goes, and one line says what to do.
+        boolean replacedItself = installing != null
+                && installing.equals(pluginContext.getPackageName());
+        showStale(replacedItself
+                ? "TAKwerx Market updated. Close this pane and open it again."
+                : "TAKwerx Market was unloaded. Close this pane.");
         // Unloaded mid-upgrade is expected: ATAK unloads a plugin whose package
         // is being replaced. Finish the job on the way out -- but only if the
         // market's build for the new ATAK really landed. dispose() also runs

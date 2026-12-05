@@ -1,10 +1,10 @@
 ATAK Plugin — TAKwerx Market
 
-**Download TAKwerx Market 1.10** (pick the one matching your ATAK-CIV version, sideload, then load it in ATAK's Plugins manager):
+**Download TAKwerx Market 1.11** (pick the one matching your ATAK-CIV version, sideload, then load it in ATAK's Plugins manager):
 
-- **ATAK-CIV 5.6:** https://github.com/takwerx/takwerx-market/releases/download/v1.10/ATAK-Plugin-TakwerxMarket-1.10--5.6.0-civ-release.apk
-- **ATAK-CIV 5.7:** https://github.com/takwerx/takwerx-market/releases/download/v1.10/ATAK-Plugin-TakwerxMarket-1.10--5.7.0-civ-release.apk
-- **ATAK-CIV 5.8:** https://github.com/takwerx/takwerx-market/releases/download/v1.10/ATAK-Plugin-TakwerxMarket-1.10--5.8.0-civ-release.apk
+- **ATAK-CIV 5.6:** https://github.com/takwerx/takwerx-market/releases/download/v1.11/ATAK-Plugin-TakwerxMarket-1.11--5.6.0-civ-release.apk
+- **ATAK-CIV 5.7:** https://github.com/takwerx/takwerx-market/releases/download/v1.11/ATAK-Plugin-TakwerxMarket-1.11--5.7.0-civ-release.apk
+- **ATAK-CIV 5.8:** https://github.com/takwerx/takwerx-market/releases/download/v1.11/ATAK-Plugin-TakwerxMarket-1.11--5.8.0-civ-release.apk
 
 All releases: https://github.com/takwerx/takwerx-market/releases
 
@@ -57,6 +57,14 @@ links at https://takwerx.github.io/takwerx-market/ (rebuilt from the live catalo
 
 _________________________________________________________________
 STATUS
+
+Version 1.11: when the market updates itself, the pane that was open no
+longer shows a list that is out of date. ATAK loads the new market and the
+old copy's pane stays on screen; in 1.10 its own row then read "Installed
+1.10 - UNLOADED" while 1.10 was already loaded. The old pane now clears its
+list and buttons and says only "TAKwerx Market updated. Close this pane and
+open it again." The same happens when the market is unloaded or reinstalled
+from outside: "TAKwerx Market was unloaded. Close this pane."
 
 Version 1.10: updating ATAK no longer sticks on "Installing…". This hit the
 Play Store ATAK most, because a Play Store install has never let ATAK install

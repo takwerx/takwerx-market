@@ -155,9 +155,10 @@ removed.
 Uninstalling a plugin does not touch the data it downloaded into ATAK. Maps,
 elevation and cameras are still there for the next install.
 
-The market updates itself the same way, as a row of its own. After that one,
-quit and reopen ATAK: ATAK keeps running the copy it already loaded until it
-is restarted, so the new market is on the phone but not yet the one running.
+The market updates itself the same way, as a row of its own. The open pane
+belonged to the old copy, so it clears its list and says only *TAKwerx Market
+updated. Close this pane and open it again.* Do that. If the market then looks
+the same as before, quit and reopen ATAK once.
 ]
 
 #tak-slide[
