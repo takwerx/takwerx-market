@@ -1,10 +1,11 @@
 ATAK Plugin — TAKwerx Market
 
-**Download TAKwerx Market 1.12** (pick the one matching your ATAK-CIV version, sideload, then load it in ATAK's Plugins manager):
+**Download TAKwerx Market 1.13** (pick the one matching your ATAK-CIV version, sideload, then load it in ATAK's Plugins manager):
 
-- **ATAK-CIV 5.6:** https://github.com/takwerx/takwerx-market/releases/download/v1.12/ATAK-Plugin-TakwerxMarket-1.12--5.6.0-civ-release.apk
-- **ATAK-CIV 5.7:** https://github.com/takwerx/takwerx-market/releases/download/v1.12/ATAK-Plugin-TakwerxMarket-1.12--5.7.0-civ-release.apk
-- **ATAK-CIV 5.8:** https://github.com/takwerx/takwerx-market/releases/download/v1.12/ATAK-Plugin-TakwerxMarket-1.12--5.8.0-civ-release.apk
+- **ATAK-CIV 5.6:** https://github.com/takwerx/takwerx-market/releases/download/v1.13/ATAK-Plugin-TakwerxMarket-1.13--5.6.0-civ-release.apk
+- **ATAK-CIV 5.7:** https://github.com/takwerx/takwerx-market/releases/download/v1.13/ATAK-Plugin-TakwerxMarket-1.13--5.7.0-civ-release.apk
+- **ATAK-CIV 5.8:** https://github.com/takwerx/takwerx-market/releases/download/v1.13/ATAK-Plugin-TakwerxMarket-1.13--5.8.0-civ-release.apk
+- **ATAK-CIV 5.9:** https://github.com/takwerx/takwerx-market/releases/download/v1.13/ATAK-Plugin-TakwerxMarket-1.13--5.9.0-civ-release.apk
 
 All releases: https://github.com/takwerx/takwerx-market/releases
 
@@ -57,6 +58,9 @@ links at https://takwerx.github.io/takwerx-market/ (rebuilt from the live catalo
 
 _________________________________________________________________
 STATUS
+
+Version 1.13: rebuilt for ATAK-CIV 5.9, next to the 5.6, 5.7 and 5.8 builds.
+The same plugin as 1.12; nothing else changed.
 
 Version 1.12: the words on an old market pane stay true. 1.11 cleared the old
 pane down to one line, but when the market was reinstalled from outside the
@@ -280,7 +284,7 @@ PORTS REQUIRED
 _________________________________________________________________
 EQUIPMENT REQUIRED
 
-  Android device supported by ATAK-CIV 5.6, 5.7 or 5.8.
+  Android device supported by ATAK-CIV 5.6, 5.7, 5.8 or 5.9.
   A network connection when browsing or installing. Downloads are the size of
   the plugin being installed, typically 2 to 7 MB.
 
