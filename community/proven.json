@@ -1,0 +1,110 @@
+{
+  "atak": "5.9.0.CIV",
+  "note": "Builds made for another ATAK that were checked on this one (ops #1959). One row per exact file: package, version and SHA-256. See community/README.md.",
+  "proven": [
+    {
+      "repo": "RyanR3/TakVideoWall",
+      "package": "com.tak.videowall.plugin",
+      "version": "1.3.1 () - [5.8.0]",
+      "sha256": "ef4b385d6fb1b3e6a8fc1b61c4d5672b05fbbeb57bed5daabf5496094df05814",
+      "checked": "2026-12-08",
+      "checked_on": "ATAK-CIV 5.9.0.4 (tak.gov build)"
+    },
+    {
+      "repo": "RyanR3/SARTAK",
+      "package": "com.sartak.plugin",
+      "version": "2.4 () - [5.8.0]",
+      "sha256": "bffd6f36eb16529a88a88569e5d77b931c2c1b52d42626f1d29d5afa408ad03a",
+      "checked": "2026-12-08",
+      "checked_on": "ATAK-CIV 5.9.0.4 (tak.gov build)"
+    },
+    {
+      "repo": "jpat-12/TAK-PluginSuite-ATAK_ICU",
+      "package": "com.atakmap.android.icu.plugin",
+      "version": "3.2.0 () - [5.8.0]",
+      "sha256": "aaa96b45d28c3a1c52d687f3fa67c91a0513d61999b3dc42e929c2cbab2e6053",
+      "checked": "2026-12-08",
+      "checked_on": "ATAK-CIV 5.9.0.4 (tak.gov build)"
+    },
+    {
+      "repo": "Hellikandra/ATAK-Plugin-Hats",
+      "package": "com.atakmap.android.hats.plugin",
+      "version": "1.1 (2f06ef98) - [5.8.0]",
+      "sha256": "65c3100d6b1eaca0cc799077e66a474710d0450f5a7e2749dff289e85609a39f",
+      "checked": "2026-12-08",
+      "checked_on": "ATAK-CIV 5.9.0.4 (tak.gov build)"
+    },
+    {
+      "repo": "Hellikandra/ATAK-Plugin-MapFavorites",
+      "package": "com.atakmap.android.mapsfavs.plugin",
+      "version": "1.0 () - [5.8.0]",
+      "sha256": "3cc33821869d14bb6863f528e58c41d269d115fc7c0af542f7e5e1bb9f7bc975",
+      "checked": "2026-12-08",
+      "checked_on": "ATAK-CIV 5.9.0.4 (tak.gov build)"
+    },
+    {
+      "repo": "Hellikandra/ATAK-Plugin-ERT",
+      "package": "com.atakmap.android.ert.plugin",
+      "version": "2.1 (c3a047a7) - [5.8.0]",
+      "sha256": "539690a39e9942f2ac74d7b268fe7bd88267f6304a1db38d4f844f61dafd3824",
+      "checked": "2026-12-08",
+      "checked_on": "ATAK-CIV 5.9.0.4 (tak.gov build)"
+    },
+    {
+      "repo": "Hellikandra/ATAK-Plugin-KMLReplay",
+      "package": "com.atakmap.android.kmlreplay.plugin",
+      "version": "1.0 () - [5.8.0]",
+      "sha256": "24e4a948be274e4208ccd6f0e29bb519f81513ac0db1ab9346ea178d6a5b0795",
+      "checked": "2026-12-08",
+      "checked_on": "ATAK-CIV 5.9.0.4 (tak.gov build)"
+    },
+    {
+      "repo": "cfd2474/TAK_Beacon",
+      "package": "com.taksolutions.takbeacon.plugin",
+      "version": "1.4.9 () - [5.8.0]",
+      "sha256": "1b79fee95de68b8aa37cdede238c1c12aee616c0a8808264ecb5cb09373f58c6",
+      "checked": "2026-12-08",
+      "checked_on": "ATAK-CIV 5.9.0.4 (tak.gov build)"
+    },
+    {
+      "repo": "RyanR3/TakNearbyDrop",
+      "package": "com.taknearbydrop.plugin",
+      "version": "0.2 () - [5.8.0]",
+      "sha256": "e6ed3f4e6cc39194f320bdfd01850b367e7c3442ab62bd77d0cc83ff383912a8",
+      "checked": "2026-12-08",
+      "checked_on": "ATAK-CIV 5.9.0.4 (tak.gov build)"
+    },
+    {
+      "repo": "mighkel/ATAK-Plugin-KestrelWx",
+      "package": "com.atakmap.android.kestrelweather.plugin",
+      "version": "0.3 () - [5.8.0]",
+      "sha256": "9f911b4bf67b6dde48512578a6efa0272176677c71515a11b5cc1ca9427e5803",
+      "checked": "2026-12-08",
+      "checked_on": "ATAK-CIV 5.9.0.4 (tak.gov build)"
+    },
+    {
+      "repo": "AM-Ripple2/map-compressor",
+      "package": "com.atakmap.android.mapcompressor.plugin",
+      "version": "0.1.1 - [5.8.0]",
+      "sha256": "2f615c24828b196bc3ac069f16ef63d9aa30421f7ffdac90c94f6cf45792ed92",
+      "checked": "2026-12-08",
+      "checked_on": "ATAK-CIV 5.9.0.4 (tak.gov build)"
+    },
+    {
+      "repo": "RyanR3/MeshRelayLite",
+      "package": "com.atakmap.android.meshrelaylite.plugin",
+      "version": "1.6 () - [5.8.0]",
+      "sha256": "cfdc20514405bb6c06d49f8830806c36108250ca4824a52627df747720fe72c1",
+      "checked": "2026-12-08",
+      "checked_on": "ATAK-CIV 5.9.0.4 (tak.gov build)"
+    },
+    {
+      "repo": "RyanR3/MeshRelayTAK",
+      "package": "com.atakmap.android.atakptt.plugin",
+      "version": "1.5 () - [5.8.0]",
+      "sha256": "877c392ee51d996ff9feef073c87107a12d95e9eed582fe96af0fc44583b798c",
+      "checked": "2026-12-08",
+      "checked_on": "ATAK-CIV 5.9.0.4 (tak.gov build)"
+    }
+  ]
+}

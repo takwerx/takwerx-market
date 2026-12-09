@@ -26,3 +26,33 @@ checks the same things again on every run and refuses anything else.
 Removing an entry removes the plugin from every phone's Market. The unattended
 refresh refuses to remove a listed plugin, so after a removal is merged the
 catalog has to be republished by hand.
+
+## proven.json: builds checked on a newer ATAK
+
+When a new ATAK comes out, a plugin built for the one before often still works.
+`proven.json` lists the exact builds we checked on the new ATAK. The hourly
+catalog refresh puts each listed build into that ATAK's catalog, and the Market
+offers it there as "checked on this ATAK". A build that is not listed is not
+offered on the new ATAK until it is checked. When a developer ships a build for
+the new ATAK, that build replaces the row by itself.
+
+Each entry:
+
+| Field | What it is |
+|---|---|
+| `repo` | `owner/repo`, the same as in `plugins.json` |
+| `package` | the plugin's package name |
+| `version` | the version text exactly as the catalog row has it, e.g. `1.3.1 () - [5.8.0]` |
+| `sha256` | SHA-256 of the exact APK that was checked |
+| `checked` | date of the check |
+| `checked_on` | the ATAK build it ran on |
+
+A build is "checked" only when all three are true on official ATAK of that
+version: it loads, its main screen opens, and none of the ATAK calls it makes
+is missing from the new ATAK. Loading alone is not enough (FOBS 0.7 loads on
+5.9 and closes ATAK when a track is drawn). Our own plugins are not listed here:
+each needs its own build for the new ATAK.
+
+To take a build off the list, delete its entry. The Market stops offering it
+within the hour; phones keep what they already installed.
+

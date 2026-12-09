@@ -38,6 +38,16 @@ public class MarketEntry {
     public boolean installed;
 
     /**
+     * True when the catalog's proof list (the "proven.inf" next to the
+     * running ATAK's catalog) names exactly this file: package, version and
+     * SHA-256. It means the build is made for another ATAK and was checked on
+     * the running one: loaded, main screen opened, no missing ATAK call
+     * (ops #1959). Set only by {@link MarketCatalog#fetch}, never from the row
+     * itself, so a row cannot vouch for itself.
+     */
+    public boolean proven;
+
+    /**
      * Whether ATAK currently has this plugin loaded. TRUE, FALSE, or null when
      * ATAK's registry could not be reached — null is "do not claim", not "no".
      * Set by the view rather than the catalog, so the catalog layer stays free
@@ -72,8 +82,21 @@ public class MarketEntry {
      * row would go green over a plugin that will never load again.
      */
     public boolean installedForOtherAtak(String runningPluginApi) {
-        return installed && installedPluginApi != null && runningPluginApi != null
-                && !installedPluginApi.equalsIgnoreCase(runningPluginApi);
+        String target = installTarget(runningPluginApi);
+        return installed && installedPluginApi != null && target != null
+                && !installedPluginApi.equalsIgnoreCase(target);
+    }
+
+    /**
+     * The ATAK the build this row offers was made for. For an ordinary row that
+     * is the running ATAK. For a proven row it is the ATAK named in the row
+     * itself (5.8) while the phone runs another (5.9): comparing the installed
+     * build with the running ATAK instead would leave every proven plugin on
+     * "Update available" for ever, because the offered file can never be built
+     * for the running one.
+     */
+    private String installTarget(String runningPluginApi) {
+        return isProvenOffer(runningPluginApi) ? takRequirement : runningPluginApi;
     }
 
     /**
@@ -149,12 +172,26 @@ public class MarketEntry {
     }
 
     /**
+     * A proven row on offer: not built for the running ATAK, but checked on it
+     * (see {@link #proven}). Plugins only, never ATAK itself, and only for the
+     * same flavor: a build made for CIV is not proven on MIL or GOV.
+     */
+    public boolean isProvenOffer(String runningPluginApi) {
+        if (!proven || !isPlugin() || isCompatibleWith(runningPluginApi))
+            return false;
+        if (takRequirement == null || takRequirement.length() == 0 || runningPluginApi == null)
+            return false;
+        String built = AtakTarget.flavorOf(takRequirement);
+        return built.length() > 0 && built.equalsIgnoreCase(AtakTarget.flavorOf(runningPluginApi));
+    }
+
+    /**
      * Note that this compares version NAMES, not revision codes. Every
      * tak.gov-signed release reports versionCode 1, so a revision comparison can
      * never see an update. See {@link PluginVersion}.
      */
     public Status status(String runningPluginApi) {
-        if (!isCompatibleWith(runningPluginApi))
+        if (!isCompatibleWith(runningPluginApi) && !isProvenOffer(runningPluginApi))
             return Status.INCOMPATIBLE;
         if (!installed)
             return Status.NOT_INSTALLED;
