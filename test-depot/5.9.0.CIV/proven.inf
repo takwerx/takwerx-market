@@ -1,0 +1,14 @@
+# test list, ops #1963: built for 5.8, checked on 5.9
+com.tak.videowall.plugin,1.3.1 () - [5.8.0],ef4b385d6fb1b3e6a8fc1b61c4d5672b05fbbeb57bed5daabf5496094df05814
+com.sartak.plugin,2.4 () - [5.8.0],bffd6f36eb16529a88a88569e5d77b931c2c1b52d42626f1d29d5afa408ad03a
+com.atakmap.android.icu.plugin,3.2.0 () - [5.8.0],aaa96b45d28c3a1c52d687f3fa67c91a0513d61999b3dc42e929c2cbab2e6053
+com.atakmap.android.hats.plugin,1.1 (2f06ef98) - [5.8.0],65c3100d6b1eaca0cc799077e66a474710d0450f5a7e2749dff289e85609a39f
+com.atakmap.android.mapsfavs.plugin,1.0 () - [5.8.0],3cc33821869d14bb6863f528e58c41d269d115fc7c0af542f7e5e1bb9f7bc975
+com.atakmap.android.ert.plugin,2.1 (c3a047a7) - [5.8.0],539690a39e9942f2ac74d7b268fe7bd88267f6304a1db38d4f844f61dafd3824
+com.atakmap.android.kmlreplay.plugin,1.0 () - [5.8.0],24e4a948be274e4208ccd6f0e29bb519f81513ac0db1ab9346ea178d6a5b0795
+com.taksolutions.takbeacon.plugin,1.4.9 () - [5.8.0],1b79fee95de68b8aa37cdede238c1c12aee616c0a8808264ecb5cb09373f58c6
+com.taknearbydrop.plugin,0.2 () - [5.8.0],e6ed3f4e6cc39194f320bdfd01850b367e7c3442ab62bd77d0cc83ff383912a8
+com.atakmap.android.kestrelweather.plugin,0.3 () - [5.8.0],9f911b4bf67b6dde48512578a6efa0272176677c71515a11b5cc1ca9427e5803
+com.atakmap.android.mapcompressor.plugin,0.1.1 - [5.8.0],2f615c24828b196bc3ac069f16ef63d9aa30421f7ffdac90c94f6cf45792ed92
+com.atakmap.android.meshrelaylite.plugin,1.6 () - [5.8.0],cfdc20514405bb6c06d49f8830806c36108250ca4824a52627df747720fe72c1
+com.atakmap.android.atakptt.plugin,1.5 () - [5.8.0],877c392ee51d996ff9feef073c87107a12d95e9eed582fe96af0fc44583b798c
