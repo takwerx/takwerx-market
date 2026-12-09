@@ -166,10 +166,11 @@ not; and the Tool Preferences summary spells the name the same way as the rest.
 
 0.8 closes the case the plugin exists for and 0.7 got wrong. After an ATAK
 upgrade, say 5.7 to 5.8, every plugin on the device is still installed but was
-built for the old release; ATAK marks them incompatible and they never load.
+built for the old release. They often keep loading, but one can stop working
+when ATAK removes something it calls.
 0.7 compared version numbers only, so PLSS 0.5 built for 5.7 matched the
 catalog's 0.5 built for 5.8 and the row went green over a plugin that would
-never load again. The market now also reads the ATAK target the installed APK
+never be right for this ATAK. The market now also reads the ATAK target the installed APK
 declares, and a build for another ATAK is offered the build for this one:
 "1.1 · built for 5.7.0.CIV → 5.8.0.CIV", counted on the badge, replaced in
 place. Verified on ATAK-CIV 5.8.0.3 with a tak.gov 5.7 build of Cam Depot

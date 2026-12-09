@@ -21,10 +21,11 @@ plugin from the same list.
 
 ## Before you start
 
-Published builds exist for **ATAK-CIV 5.6, 5.7 and 5.8**. Plugins are matched to
-the ATAK release they were built against, so download the one for the ATAK
-version on your device — a mismatch will not load, and the failure does not look
-like a version problem.
+Published builds exist for **ATAK-CIV 5.6, 5.7, 5.8 and 5.9**. Plugins are matched
+to the ATAK release they were built against, so download the one for the ATAK
+version on your device. A build for an older ATAK often still loads on a newer
+one, but it can fail when you use it, if ATAK removed something the plugin
+calls, and the failure does not look like a version problem.
 
 The market needs outbound HTTPS to read the catalog and to download a plugin.
 No account, no key, no configuration, and no TAK server involvement. It does not
@@ -164,7 +165,8 @@ when it means all.
 ### After an ATAK upgrade
 
 Move from ATAK 5.7 to 5.8 and every plugin you had is still installed but was
-built for 5.7, so ATAK marks it incompatible and it will not load. Get the 5.8
+built for 5.7. Most of them keep loading, but a plugin can stop working when ATAK
+removes something it relies on. Get the 5.8
 market from the downloads above, and each of those plugins shows up amber as
 **built for 5.7.0.CIV → 5.8.0.CIV** with an **Update** button. One tap each and
 you are moved over.
@@ -172,7 +174,8 @@ you are moved over.
 ![After an ATAK upgrade: Cam Depot 1.1 built for 5.7.0.CIV, offered the 5.8.0.CIV build](screenshots/18-after-atak-upgrade.png)
 
 If you update ATAK yourself, you sideload the matching market once, because the
-market you had was built for the old ATAK and will not load on the new one. If
+market you had was built for the old ATAK. It may still load, but the matching
+build is the one the market keeps current. If
 the market updates ATAK, you do not: it puts its own new build on first.
 
 The market also updates itself. When a new market is out it is a row like any
