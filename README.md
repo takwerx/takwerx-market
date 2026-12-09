@@ -27,7 +27,10 @@ Capabilities:
     hosted tree is also readable by ATAK's built-in Update Server setting.
   - Offers only what matches the running ATAK. A plugin built for a different
     ATAK release is listed and grayed with the release it was built for, rather
-    than hidden, so the list never silently omits things.
+    than hidden, so the list never silently omits things. One exception: a build
+    the catalog's proof list (`proven.inf`, from `community/proven.json`) names
+    by package, version and SHA-256 was checked on the running ATAK, and is
+    offered as "checked on this ATAK".
   - Per plugin: install, update, load, unload and uninstall, the same set of
     actions ATAK's own package manager offers.
   - Shows whether an installed plugin is currently loaded into ATAK, which is
@@ -60,7 +63,8 @@ _________________________________________________________________
 STATUS
 
 Version 1.13: rebuilt for ATAK-CIV 5.9, next to the 5.6, 5.7 and 5.8 builds.
-The same plugin as 1.12; nothing else changed.
+It also carries the community-build check (market PR 29): a community plugin build
+that we tested on the running ATAK is offered there as "checked on this ATAK".
 
 Version 1.12: the words on an old market pane stay true. 1.11 cleared the old
 pane down to one line, but when the market was reinstalled from outside the

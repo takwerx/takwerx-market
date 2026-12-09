@@ -75,6 +75,12 @@ Anything built for a different ATAK is still listed, grayed out, saying which
 release it was built for. It is not hidden: a list that silently drops things
 reads as though nothing else exists.
 
+One kind of row is not grayed: a plugin built for the previous ATAK that we
+tested on your ATAK (it loaded, its main screen opened, and it calls nothing the
+new ATAK removed). It reads **Install** or **Update** with *checked on this ATAK*
+beside the version. When its developer ships a build for your ATAK, that build
+replaces it by itself. Plugins we have not tested on your ATAK stay grayed.
+
 ---
 
 ## Installing and updating
@@ -165,9 +171,10 @@ when it means all.
 ### After an ATAK upgrade
 
 Move from ATAK 5.7 to 5.8 and every plugin you had is still installed but was
-built for 5.7. Most of them keep loading, but a plugin can stop working when ATAK
-removes something it relies on. Get the 5.8
-market from the downloads above, and each of those plugins shows up amber as
+built for 5.7. Many keep loading (on ATAK 5.9.0.4 every build made for 5.8 that we
+tried loaded), but a plugin can still fail when the new ATAK removed
+something it uses. Get the 5.8 market from the downloads above, and each of those
+plugins shows up amber as
 **built for 5.7.0.CIV → 5.8.0.CIV** with an **Update** button. One tap each and
 you are moved over.
 

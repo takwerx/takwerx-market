@@ -41,7 +41,10 @@ public final class MarketCatalog {
         String versionDir = versionDirectory(pluginApi);
         if (versionDir != null) {
             try {
-                return parse(MarketHttp.getText(base + "/" + versionDir + "/product.inf"));
+                List<MarketEntry> entries =
+                        parse(MarketHttp.getText(base + "/" + versionDir + "/product.inf"));
+                markProven(base, versionDir, entries);
+                return entries;
             } catch (IOException e) {
                 first = e;
                 Log.d(TAG, "no per-version catalog at " + versionDir + ", falling back");
@@ -66,6 +69,61 @@ public final class MarketCatalog {
         if (versionDir == null)
             throw new IOException("no catalog directory for " + pluginApi);
         return parse(MarketHttp.getText(stripTrailingSlash(baseUrl) + "/" + versionDir + "/product.inf"));
+    }
+
+    /**
+     * Read the proof list that sits beside this ATAK's catalog and mark the rows
+     * it names. The list is optional and fails safe: a missing, unreadable or
+     * empty file marks nothing, and the pane looks as it did before the list
+     * existed. Only the per-version catalog is ever marked, never the combined
+     * fallback, and {@link #fetchExact} never is: the ATAK update path needs a
+     * build made for the new ATAK, and a proof must not stand in for one.
+     */
+    private static void markProven(String base, String versionDir, List<MarketEntry> entries) {
+        try {
+            applyProven(entries, parseProven(MarketHttp.getText(base + "/" + versionDir + "/proven.inf")));
+        } catch (IOException e) {
+            Log.d(TAG, "no proof list at " + versionDir + ": " + e.getMessage());
+        }
+    }
+
+    /**
+     * One line per proven build: {@code package,version,sha256}. A line that
+     * does not have those three parts, or whose hash is not 64 hex characters,
+     * is skipped; so is a comment. The version is kept as written, spaces and
+     * all ("1.3.1 (a1b2c3) - [5.8.0]"), because it must equal the catalog row's.
+     */
+    static java.util.Set<String> parseProven(String text) {
+        java.util.Set<String> out = new java.util.HashSet<>();
+        if (text == null)
+            return out;
+        for (String raw : text.split("\n")) {
+            String line = raw.trim();
+            if (line.length() == 0 || line.startsWith("#"))
+                continue;
+            String[] c = line.split(",", -1);
+            if (c.length != 3)
+                continue;
+            String pkg = unescape(c[0]);
+            String version = unescape(c[1]);
+            String sha = unescape(c[2]).toLowerCase(java.util.Locale.US);
+            if (pkg.length() == 0 || version.length() == 0 || !sha.matches("[0-9a-f]{64}"))
+                continue;
+            out.add(proofKey(pkg, version, sha));
+        }
+        return out;
+    }
+
+    static String proofKey(String pkg, String version, String sha256) {
+        return pkg + "|" + version + "|" + sha256;
+    }
+
+    /** Mark each plugin row the proof list names, by package, version and file hash. */
+    static void applyProven(List<MarketEntry> entries, java.util.Set<String> proven) {
+        for (MarketEntry e : entries) {
+            e.proven = e.isPlugin() && e.hash != null && e.hash.length() > 0
+                    && proven.contains(proofKey(e.packageName, e.version, e.hash));
+        }
     }
 
     /** "com.atakmap.app@5.8.0.CIV" -> "5.8.0.CIV" */
