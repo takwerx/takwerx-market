@@ -105,6 +105,14 @@
       "sha256": "877c392ee51d996ff9feef073c87107a12d95e9eed582fe96af0fc44583b798c",
       "checked": "2026-12-08",
       "checked_on": "ATAK-CIV 5.9.0.4 (tak.gov build)"
+    },
+    {
+      "repo": "getdars/dars-atak-plugin",
+      "package": "com.getdars.darsplugin",
+      "version": "4.47 () - [5.6.0]",
+      "sha256": "296aa22e9d326a18ab9990f373e7ac13c4c52e699bc8947b32745150cd6365fd",
+      "checked": "2026-12-15",
+      "checked_on": "ATAK-CIV 5.9.0.4 (tak.gov build)"
     }
   ]
 }
