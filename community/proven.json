@@ -112,7 +112,12 @@
       "version": "4.47 () - [5.6.0]",
       "sha256": "296aa22e9d326a18ab9990f373e7ac13c4c52e699bc8947b32745150cd6365fd",
       "checked": "2026-12-15",
-      "checked_on": "ATAK-CIV 5.9.0.4 (tak.gov build)"
+      "checked_on": "ATAK-CIV 5.7.0.5, 5.8.0.5 and 5.9.0.4 (tak.gov builds)",
+      "atak": [
+        "5.7.0.CIV",
+        "5.8.0.CIV",
+        "5.9.0.CIV"
+      ]
     }
   ]
 }

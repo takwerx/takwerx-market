@@ -46,6 +46,7 @@ Each entry:
 | `sha256` | SHA-256 of the exact APK that was checked |
 | `checked` | date of the check |
 | `checked_on` | the ATAK build it ran on |
+| `atak` | optional: the ATAK catalogs it is offered in, e.g. `["5.7.0.CIV", "5.8.0.CIV", "5.9.0.CIV"]` for a 5.6-only build checked on all three. Without it, the file's own `atak` |
 
 A build is "checked" only when all three are true on official ATAK of that
 version: it loads, its main screen opens, and none of the ATAK calls it makes
