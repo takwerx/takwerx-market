@@ -160,9 +160,6 @@ public class MarketView implements MarketAdapter.ActionListener {
         }
     };
 
-    /** How long a row says "Installing…" with no word from Android. */
-    private static final long INSTALL_WAIT_MS = 90_000;
-
     private void clearInstalling() {
         stopWatch();
         installing = null;
@@ -182,6 +179,8 @@ public class MarketView implements MarketAdapter.ActionListener {
     /** The verified file being (or about to be) installed, and the row it belongs to. */
     private java.io.File watchedApk;
     private String watchedRow;
+    /** What the operator sees on that row: "ATAK" or the plugin's name. */
+    private String watchedLabel;
     /** What the status line says while the file is with Android. */
     private String watchedText;
     private boolean disposed;
@@ -234,9 +233,10 @@ public class MarketView implements MarketAdapter.ActionListener {
     }
 
     /** Begin the first install step for {@code apk}, shown on the row of {@code row}. */
-    private void startInstallStep(String row, java.io.File apk, String text) {
+    private void startInstallStep(String row, String label, java.io.File apk, String text) {
         stopWatch();
         watchedRow = row;
+        watchedLabel = label;
         watchedApk = apk;
         watchedText = text;
         watch = new InstallWatch();
@@ -257,8 +257,7 @@ public class MarketView implements MarketAdapter.ActionListener {
         switch (action) {
             case OPEN_SETTINGS:
                 adapter.setInstalling(watchedRow);
-                statusView.setText("Allow ATAK to install apps in the screen that opens, then"
-                        + " press Back. The update continues by itself.");
+                statusView.setText(InstallWatch.allowNotice());
                 try {
                     Intent i = new Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES,
                             Uri.parse("package:" + hostContext.getPackageName()));
@@ -278,7 +277,7 @@ public class MarketView implements MarketAdapter.ActionListener {
                 break;
             case STALLED:
                 adapter.setStalled(watchedRow);
-                statusView.setText("Install did not finish. Tap Try again on the ATAK row.");
+                statusView.setText(InstallWatch.stalledNotice(watchedLabel));
                 break;
             default:
                 break;
@@ -300,6 +299,7 @@ public class MarketView implements MarketAdapter.ActionListener {
                 pendingAtakApk = null;
             }
             ApkInstaller.discard(watchedApk);
+            queue.clear();               // one failure stops "Update all"
             clearInstalling();
             statusView.setText("Could not start the installer: " + e.getMessage());
         }
@@ -309,6 +309,7 @@ public class MarketView implements MarketAdapter.ActionListener {
         watch = null;
         watchedApk = null;
         watchedRow = null;
+        watchedLabel = null;
         ui.removeCallbacks(watchTick);
     }
 
@@ -642,7 +643,7 @@ public class MarketView implements MarketAdapter.ActionListener {
                             // to Android; it dies in the replace and comes back.
                             installing = hostContext.getPackageName();
                             adapter.setInstalling(atak.packageName);
-                            startInstallStep(atak.packageName, atakFile,
+                            startInstallStep(atak.packageName, "ATAK", atakFile,
                                     "Handing ATAK to Android\u2026");
                             return;
                         }
@@ -652,7 +653,7 @@ public class MarketView implements MarketAdapter.ActionListener {
                         pendingTargetApi = targetApi;
                         installing = marketEntry.packageName;
                         adapter.setInstalling(atak.packageName);
-                        startInstallStep(atak.packageName, marketFile,
+                        startInstallStep(atak.packageName, "ATAK", marketFile,
                                 "Installing TAKwerx Market for ATAK "
                                         + MarketEntry.atakOf(targetApi) + ", then ATAK\u2026");
                         // No timer here may discard anything. On a phone that has never
@@ -1019,29 +1020,30 @@ public class MarketView implements MarketAdapter.ActionListener {
         new Thread(new Runnable() {
             @Override
             public void run() {
-                final ApkInstaller.Result r = ApkInstaller.fetchAndInstall(
+                // Download and verify only. The file goes to Android through the
+                // same InstallWatch step the ATAK row uses (ops #2433), so a phone
+                // that has not allowed installs from ATAK gets the Allow screen
+                // first, and a silent Android ends in Try again, not a quiet reset.
+                final ApkInstaller.Fetched f = ApkInstaller.fetchAndVerify(
                         hostContext, baseUrl, entry, progress);
+                final ApkInstaller.Result r = f.result;
                 root.post(new Runnable() {
                     @Override
                     public void run() {
                         busy = false;
                         refresh.setEnabled(true);
-                        if (r.ok) {
-                            // Handed to Android. The row keeps saying so until
-                            // the package broadcast arrives, so ATAK's own
-                            // "uninstalled" toast during a replace is visibly
-                            // contradicted by the row it refers to. Nothing
-                            // arrives if the operator cancels, so the row
-                            // gives up on its own after a while.
+                        if (f.apk != null) {
+                            // The row keeps saying "Installing" until the package
+                            // broadcast arrives, so ATAK's own "uninstalled" toast
+                            // during a replace is visibly contradicted by the row it
+                            // refers to. Nothing arrives if the operator cancels: the
+                            // watch says so after 60 s and offers Try again. No timer
+                            // discards the file; purgeDownloads() clears it at the next
+                            // ATAK start.
                             installing = entry.packageName;
                             adapter.setInstalling(entry.packageName);
-                            root.postDelayed(new Runnable() {
-                                @Override
-                                public void run() {
-                                    if (entry.packageName.equals(installing))
-                                        clearInstalling();
-                                }
-                            }, INSTALL_WAIT_MS);
+                            startInstallStep(entry.packageName, entry.label, f.apk,
+                                    "Handing " + entry.label + " to Android\u2026");
                             return;
                         }
                         adapter.setDownloading(null, 0);

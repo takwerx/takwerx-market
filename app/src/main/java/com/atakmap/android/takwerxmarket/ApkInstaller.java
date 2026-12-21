@@ -78,25 +78,6 @@ public final class ApkInstaller {
         }
     }
 
-    /**
-     * Download, verify, and launch the installer. Blocking — call it off the main
-     * thread. The installer prompt itself is Android's and cannot be bypassed.
-     */
-    public static Result fetchAndInstall(Context hostContext, String baseUrl,
-            MarketEntry entry, MarketHttp.Progress progress) {
-        Fetched f = fetchAndVerify(hostContext, baseUrl, entry, progress);
-        if (f.apk == null)
-            return f.result;
-        try {
-            handToInstaller(hostContext, f.apk);
-        } catch (Exception e) {
-            delete(f.apk);
-            Log.e(TAG, "install failed for " + entry.packageName, e);
-            return new Result(false, "Could not start the installer: " + e.getMessage());
-        }
-        return new Result(true, null);
-    }
-
     /** A verified file ready for the installer, or the reason there is none. */
     public static final class Fetched {
         public final File apk;

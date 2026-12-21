@@ -2,7 +2,14 @@ package com.atakmap.android.takwerxmarket;
 
 /**
  * What the market does between "the file is verified" and "Android installed
- * it", for the first install step of an ATAK update (ops #1683).
+ * it", for the first install step of an ATAK update (ops #1683) and for every
+ * plugin install and update (ops #2433).
+ *
+ * Plugin rows used to skip this and hand the file straight to Android, then
+ * quietly reset the row to Install after 90 s. On a phone that had not yet
+ * allowed installs from ATAK that is the same dead end as the ATAK row had: the
+ * operator taps Allow and Back, Android drops the install, and the row says
+ * nothing (reported on TAK-MDM#34, measured on Market 1.13).
  *
  * Pure decisions, no Android types, so the cases are unit tested. The caller
  * feeds it the time and whether Android currently lets ATAK install apps, and
@@ -90,6 +97,20 @@ final class InstallWatch {
     void allowScreenUnavailable(long now) {
         waitingForPermission = false;
         since = now;
+    }
+
+    /**
+     * The words on the status line when a row stalls. {@code label} is what the
+     * operator sees on that row ("ATAK", or the plugin's name).
+     */
+    static String stalledNotice(String label) {
+        return "Install did not finish. Tap Try again on the " + label + " row.";
+    }
+
+    /** The words on the status line while the Allow screen is open. */
+    static String allowNotice() {
+        return "Allow ATAK to install apps in the screen that opens, then"
+                + " press Back. The install continues by itself.";
     }
 
     boolean isStalled() {
