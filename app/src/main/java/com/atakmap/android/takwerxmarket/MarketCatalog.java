@@ -291,6 +291,24 @@ public final class MarketCatalog {
         }
     }
 
+    /**
+     * Mark the plugins whose installed copy is the developer's own build (ops
+     * #2462). Takes the HOST context: the host's signing key is what is being
+     * asked about, and the plugin's own context would answer for the market.
+     * Call after {@link #resolveInstalled}.
+     */
+    public static void resolveOwnBuilds(Context hostContext, List<MarketEntry> entries) {
+        boolean hostTak = Signers.hostIsTakSigned(hostContext);
+        for (MarketEntry e : entries) {
+            e.ownBuild = false;
+            if (!e.installed || !e.isPlugin())
+                continue;
+            java.util.Set<String> signers = Signers.ofInstalled(hostContext, e.packageName);
+            e.ownBuild = OwnBuildGuard.isOwnBuild(true, true, !signers.isEmpty(),
+                    Signers.isTakSigned(signers), hostTak);
+        }
+    }
+
     /** Updates first, then things you could install, then what is already current. */
     public static void sortForDisplay(List<MarketEntry> entries, final String pluginApi) {
         Collections.sort(entries, new Comparator<MarketEntry>() {
@@ -313,6 +331,7 @@ public final class MarketCatalog {
                     case NOT_INSTALLED:
                         return 1;
                     case INSTALLED:
+                    case OWN_BUILD:
                         return 2;
                     default:
                         return 3;

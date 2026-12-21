@@ -18,7 +18,14 @@ public class MarketEntry {
         INCOMPATIBLE,
         NOT_INSTALLED,
         INSTALLED,
-        UPDATE_AVAILABLE
+        UPDATE_AVAILABLE,
+        /**
+         * The catalog has a newer build, but the installed copy is the
+         * developer's own (signed with another key, on an ATAK that is not
+         * tak.gov's). Not an update: the market cannot replace it and would
+         * remove it (ops #2462, takwerx-market#34).
+         */
+        OWN_BUILD
     }
 
     public final String platform;
@@ -36,6 +43,13 @@ public class MarketEntry {
     public final long size;
 
     public boolean installed;
+
+    /**
+     * The installed copy is the developer's own build; see {@link OwnBuildGuard}.
+     * Set by {@link MarketCatalog#resolveOwnBuilds}, which needs the host
+     * context, so it is not part of {@link MarketCatalog#resolveInstalled}.
+     */
+    public boolean ownBuild;
 
     /**
      * True when the catalog's proof list (the "proven.inf" next to the
@@ -198,11 +212,13 @@ public class MarketEntry {
         // The catalog's build for THIS ATAK replaces a build for another one,
         // whatever the numbers say. Android accepts the replace: same package,
         // same signer, and tak.gov builds all carry versionCode 1.
-        if (installedForOtherAtak(runningPluginApi))
-            return Status.UPDATE_AVAILABLE;
-        return PluginVersion.isNewer(version, installedVersion)
-                ? Status.UPDATE_AVAILABLE
-                : Status.INSTALLED;
+        boolean update = installedForOtherAtak(runningPluginApi)
+                || PluginVersion.isNewer(version, installedVersion);
+        if (!update)
+            return Status.INSTALLED;
+        // An update the market cannot make: it would remove the developer's
+        // own build, not replace it.
+        return ownBuild && isPlugin() ? Status.OWN_BUILD : Status.UPDATE_AVAILABLE;
     }
 
     /** The ATAK release this entry was built for, e.g. "5.7.0", for display. */
