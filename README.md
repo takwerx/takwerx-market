@@ -1,11 +1,11 @@
 ATAK Plugin — TAKwerx Market
 
-**Download TAKwerx Market 1.13** (pick the one matching your ATAK-CIV version, sideload, then load it in ATAK's Plugins manager):
+**Download TAKwerx Market 1.14** (pick the one matching your ATAK-CIV version, sideload, then load it in ATAK's Plugins manager):
 
-- **ATAK-CIV 5.6:** https://github.com/takwerx/takwerx-market/releases/download/v1.13/ATAK-Plugin-TakwerxMarket-1.13--5.6.0-civ-release.apk
-- **ATAK-CIV 5.7:** https://github.com/takwerx/takwerx-market/releases/download/v1.13/ATAK-Plugin-TakwerxMarket-1.13--5.7.0-civ-release.apk
-- **ATAK-CIV 5.8:** https://github.com/takwerx/takwerx-market/releases/download/v1.13/ATAK-Plugin-TakwerxMarket-1.13--5.8.0-civ-release.apk
-- **ATAK-CIV 5.9:** https://github.com/takwerx/takwerx-market/releases/download/v1.13/ATAK-Plugin-TakwerxMarket-1.13--5.9.0-civ-release.apk
+- **ATAK-CIV 5.6:** https://github.com/takwerx/takwerx-market/releases/download/v1.14/ATAK-Plugin-TakwerxMarket-1.14--5.6.0-civ-release.apk
+- **ATAK-CIV 5.7:** https://github.com/takwerx/takwerx-market/releases/download/v1.14/ATAK-Plugin-TakwerxMarket-1.14--5.7.0-civ-release.apk
+- **ATAK-CIV 5.8:** https://github.com/takwerx/takwerx-market/releases/download/v1.14/ATAK-Plugin-TakwerxMarket-1.14--5.8.0-civ-release.apk
+- **ATAK-CIV 5.9:** https://github.com/takwerx/takwerx-market/releases/download/v1.14/ATAK-Plugin-TakwerxMarket-1.14--5.9.0-civ-release.apk
 
 All releases: https://github.com/takwerx/takwerx-market/releases
 
@@ -61,6 +61,14 @@ links at https://takwerx.github.io/takwerx-market/ (rebuilt from the live catalo
 
 _________________________________________________________________
 STATUS
+
+Version 1.14: the market leaves a developer's own plugin build alone. On a
+development ATAK, a plugin you built and signed yourself used to get an Update
+offer for the tak.gov build, and the "uninstall first" step then removed your
+working copy and its data. Now the row reads "Your own build ... not replaced by
+the market", has no Update button, and is not counted in the startup notice or
+in Update all. You can still uninstall it by hand from the row menu. Nothing
+changes on an ATAK from tak.gov or from the Play Store.
 
 Version 1.13: rebuilt for ATAK-CIV 5.9, next to the 5.6, 5.7 and 5.8 builds.
 It also carries the community-build check (market PR 29): a community plugin build
