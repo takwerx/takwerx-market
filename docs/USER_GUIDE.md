@@ -1,13 +1,13 @@
 # TAKwerx Market for ATAK — User Guide
 
-**Version 1.13 · takwerx**
+**Version 1.14 · takwerx**
 
-**Download TAKwerx Market 1.13** (pick the one matching your ATAK-CIV version, sideload, then load it in ATAK's Plugins manager):
+**Download TAKwerx Market 1.14** (pick the one matching your ATAK-CIV version, sideload, then load it in ATAK's Plugins manager):
 
-- **ATAK-CIV 5.6:** https://github.com/takwerx/takwerx-market/releases/download/v1.13/ATAK-Plugin-TakwerxMarket-1.13--5.6.0-civ-release.apk
-- **ATAK-CIV 5.7:** https://github.com/takwerx/takwerx-market/releases/download/v1.13/ATAK-Plugin-TakwerxMarket-1.13--5.7.0-civ-release.apk
-- **ATAK-CIV 5.8:** https://github.com/takwerx/takwerx-market/releases/download/v1.13/ATAK-Plugin-TakwerxMarket-1.13--5.8.0-civ-release.apk
-- **ATAK-CIV 5.9:** https://github.com/takwerx/takwerx-market/releases/download/v1.13/ATAK-Plugin-TakwerxMarket-1.13--5.9.0-civ-release.apk
+- **ATAK-CIV 5.6:** https://github.com/takwerx/takwerx-market/releases/download/v1.14/ATAK-Plugin-TakwerxMarket-1.14--5.6.0-civ-release.apk
+- **ATAK-CIV 5.7:** https://github.com/takwerx/takwerx-market/releases/download/v1.14/ATAK-Plugin-TakwerxMarket-1.14--5.7.0-civ-release.apk
+- **ATAK-CIV 5.8:** https://github.com/takwerx/takwerx-market/releases/download/v1.14/ATAK-Plugin-TakwerxMarket-1.14--5.8.0-civ-release.apk
+- **ATAK-CIV 5.9:** https://github.com/takwerx/takwerx-market/releases/download/v1.14/ATAK-Plugin-TakwerxMarket-1.14--5.9.0-civ-release.apk
 
 All releases: https://github.com/takwerx/takwerx-market/releases
 
@@ -274,6 +274,19 @@ Android will not replace an app with one signed by a different key, so the marke
 offers to uninstall the one you have; then install from the market. This is
 Android's rule, not the market's, and the market stops you before Android shows
 its own less helpful message.
+
+### Your own plugin build on a development ATAK
+
+If you build plugins yourself and run a development ATAK, your own plugin build
+is not signed by tak.gov. The market leaves it alone. The row reads *Your own
+build 1.9 · not replaced by the market* and has no **Update** button. The
+market never offers to uninstall it, the startup count on the toolbar icon does
+not include it, and **Update all** skips it. Your working build and its data stay
+as they are. You can still remove it yourself from the row menu (tap the row,
+then **Uninstall**).
+
+This applies only when both the plugin and ATAK came from somewhere other than
+tak.gov. On an ATAK from tak.gov, or from the Play Store, nothing changes.
 
 ---
 
