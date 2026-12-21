@@ -185,6 +185,10 @@ market again.*
   the market offers to uninstall the one you have; then install from the
   market. This is Android's rule, not the market's, and the market stops you
   before Android shows its own less helpful message.
+
+  Your own build on a development ATAK is left alone: the row reads *Your own
+  build · not replaced by the market*, with no Update button, and you can still
+  uninstall it by hand from the row menu.
 ]
 ]
 
