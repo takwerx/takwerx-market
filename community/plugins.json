@@ -88,6 +88,13 @@
       "glyph": "meshrelay.png",
       "listed": "2026-12-01",
       "request": "https://github.com/takwerx/takwerx-market/issues/25"
+    },
+    {
+      "repo": "ApokalypsisCo/SkyWatch",
+      "description": "Live ADS-B aircraft with zone alerts, approach prediction, and an offline aircraft database.",
+      "glyph": "skywatch.png",
+      "listed": "2026-12-20",
+      "request": "https://github.com/takwerx/takwerx-market/issues/33"
     }
   ]
 }
