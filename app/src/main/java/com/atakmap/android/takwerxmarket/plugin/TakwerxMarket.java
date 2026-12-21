@@ -247,6 +247,9 @@ public class TakwerxMarket implements IPlugin {
                     String api = AtakTarget.pluginApi(host, pluginContext);
                     List<MarketEntry> entries = MarketCatalog.fetch(baseUrl(), api);
                     MarketCatalog.resolveInstalled(host, entries);
+                    // Without this an own build counts as an update here, and the
+                    // startup toast and badge promise an update the market refuses.
+                    MarketCatalog.resolveOwnBuilds(host, entries);
                     final int updates = MarketCatalog.countUpdates(entries, api);
 
                     new android.os.Handler(host.getMainLooper()).post(new Runnable() {
