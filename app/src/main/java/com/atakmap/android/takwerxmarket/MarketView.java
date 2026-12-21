@@ -866,6 +866,7 @@ public class MarketView implements MarketAdapter.ActionListener {
                 try {
                     fetched = MarketCatalog.fetch(baseUrl, pluginApi);
                     MarketCatalog.resolveInstalled(hostContext, fetched);
+                    MarketCatalog.resolveOwnBuilds(hostContext, fetched);
                     resolveLoaded(fetched);
                     MarketCatalog.sortForDisplay(fetched, pluginApi);
                     // Still on the background thread: the icons are a network
@@ -1157,6 +1158,7 @@ public class MarketView implements MarketAdapter.ActionListener {
         if (entries.isEmpty())
             return;
         MarketCatalog.resolveInstalled(hostContext, entries);
+        MarketCatalog.resolveOwnBuilds(hostContext, entries);
         resolveLoaded(entries);
         MarketCatalog.sortForDisplay(entries, pluginApi);
         adapter.setEntries(entries);

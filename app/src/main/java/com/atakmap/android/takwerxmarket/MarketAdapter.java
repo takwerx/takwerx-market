@@ -250,6 +250,17 @@ public class MarketAdapter extends BaseAdapter {
                 action.setVisibility(View.VISIBLE);
                 break;
 
+            case OWN_BUILD:
+                // The developer's own build is installed and a tak.gov build is
+                // on offer. Say so, grey, and offer nothing: Update would end in
+                // the removal of the working copy (ops #2462). Tap the row to
+                // load, unload or uninstall it deliberately.
+                status.setText(withLoadState(OwnBuildGuard.rowNote(e.installedVersion), e.loaded));
+                status.setTextColor(GREY);
+                action.setVisibility(View.INVISIBLE);
+                action.setEnabled(false);
+                break;
+
             case NOT_INSTALLED:
                 status.setText(PluginVersion.number(e.version) + provenNote(e));
                 status.setTextColor(GREY);

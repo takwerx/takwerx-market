@@ -133,6 +133,13 @@ public final class ApkInstaller {
                 return new Fetched(null, new Result(false, early));
         }
 
+        // The developer's own build is installed: nothing from the catalog can
+        // replace it, and the old "remove it first" offer would destroy it.
+        // Refused before any download (ops #2462).
+        if (entry.ownBuild && entry.isPlugin())
+            return new Fetched(null, new Result(false,
+                    OwnBuildGuard.refusal(entry.label, entry.installedVersion)));
+
         File dir = downloadDir(hostContext);
         if (!dir.exists() && !dir.mkdirs())
             return new Fetched(null, new Result(false, "Could not create the download folder"));
@@ -208,6 +215,13 @@ public final class ApkInstaller {
                     return new Fetched(null, new Result(false, "The ATAK on this device was"
                             + " not installed from tak.gov (it carries a different"
                             + " signing key), so it cannot be updated from here."));
+                // Second line behind the row flag: a developer's own build is
+                // never offered for removal (ops #2462).
+                if (OwnBuildGuard.isOwnBuild(true, entry.isPlugin(), true,
+                        Signers.isTakSigned(Signers.ofInstalled(hostContext, entry.packageName)),
+                        Signers.hostIsTakSigned(hostContext)))
+                    return new Fetched(null, new Result(false,
+                            OwnBuildGuard.refusal(entry.label, entry.installedVersion)));
                 return new Fetched(null, new Result(false, entry.label + " on this device was signed"
                         + " with a different key than the market's build, so"
                         + " Android will not replace it.", true));
