@@ -1,13 +1,13 @@
 # TAKwerx Market for ATAK — User Guide
 
-**Version 1.14 · takwerx**
+**Version 1.15 · takwerx**
 
-**Download TAKwerx Market 1.14** (pick the one matching your ATAK-CIV version, sideload, then load it in ATAK's Plugins manager):
+**Download TAKwerx Market 1.15** (pick the one matching your ATAK-CIV version, sideload, then load it in ATAK's Plugins manager):
 
 - **ATAK-CIV 5.6:** https://github.com/takwerx/takwerx-market/releases/download/v1.14/ATAK-Plugin-TakwerxMarket-1.14--5.6.0-civ-release.apk
-- **ATAK-CIV 5.7:** https://github.com/takwerx/takwerx-market/releases/download/v1.14/ATAK-Plugin-TakwerxMarket-1.14--5.7.0-civ-release.apk
-- **ATAK-CIV 5.8:** https://github.com/takwerx/takwerx-market/releases/download/v1.14/ATAK-Plugin-TakwerxMarket-1.14--5.8.0-civ-release.apk
-- **ATAK-CIV 5.9:** https://github.com/takwerx/takwerx-market/releases/download/v1.14/ATAK-Plugin-TakwerxMarket-1.14--5.9.0-civ-release.apk
+- **ATAK-CIV 5.7:** https://github.com/takwerx/takwerx-market/releases/download/v1.15/ATAK-Plugin-TakwerxMarket-1.15--5.7.0-civ-release.apk
+- **ATAK-CIV 5.8:** https://github.com/takwerx/takwerx-market/releases/download/v1.15/ATAK-Plugin-TakwerxMarket-1.15--5.8.0-civ-release.apk
+- **ATAK-CIV 5.9:** https://github.com/takwerx/takwerx-market/releases/download/v1.15/ATAK-Plugin-TakwerxMarket-1.15--5.9.0-civ-release.apk
 
 All releases: https://github.com/takwerx/takwerx-market/releases
 
@@ -99,9 +99,18 @@ published source, and anything else is refused, with the reason shown.
 ![Android asking whether to update the app, with the market row behind it saying Installing…](screenshots/04-android-update-dialog.jpg)
 
 Android then asks you to confirm. That prompt is Android's own and cannot be
-skipped: no app on your phone can install another one silently. On some devices
-you are asked once to allow ATAK to install apps; allow it and you will not be
-asked again.
+skipped: no app on your phone can install another one silently.
+
+**The first time, Android asks to allow installs from ATAK.** The market opens
+that Android screen for you before it hands the file over. Switch on **Allow from
+this source**, then press Back. The install goes on by itself, with the same
+file.
+
+**If an install does not finish**, for example you pressed Back without allowing
+it, or you cancelled Android's prompt, then after about a minute the row offers
+**Try again** and the status line says **Install did not finish. Tap Try again on
+the** *plugin name* **row.** Tap Try again; nothing is downloaded twice. **Update
+all** stops at that row: once it is installed, tap Update all again for the rest.
 
 ### What you will see next
 

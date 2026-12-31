@@ -23,6 +23,8 @@ observation goes beyond it, both are kept.
   then is refused: logcat `ActivityTaskManager: Background activity launch
   blocked! ... callingUidHasAnyVisibleWindow: false` (result code 102). Hand the
   file over only once ATAK's window has focus again.
+- Since Market 1.15, plugin rows use the same install watch as the ATAK row
+  (`InstallWatch`), so both ask for the permission before the file is handed over.
 - Not verified: Samsung's installer (Galaxy Tab Active 4/5) and Android 12 to 14.
   Android's documentation describes the same Allow screen and permission.
 
