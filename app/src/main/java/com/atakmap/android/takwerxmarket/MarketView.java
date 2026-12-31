@@ -277,6 +277,10 @@ public class MarketView implements MarketAdapter.ActionListener {
                 break;
             case STALLED:
                 adapter.setStalled(watchedRow);
+                // One failure stops "Update all". Without this, the next install
+                // that ends (even one the operator started by hand) starts the
+                // rows still queued, and installs them a second time.
+                queue.clear();
                 statusView.setText(InstallWatch.stalledNotice(watchedLabel));
                 break;
             default:
