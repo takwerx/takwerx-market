@@ -146,4 +146,57 @@ public class InstallWatchTest {
         assertEquals(Action.NONE, w.tick(20 * SEC, true, true));
         assertEquals(Action.STALLED, w.tick(61 * SEC, true, true));
     }
+
+    // ---- Plugin rows take the same steps as the ATAK row (ops #2433) ----------
+
+    /**
+     * TAK-MDM#34, Market 1.13: a plugin row handed the file to Android at once
+     * and reset itself to "Install" after 90 s, with no Allow screen and no Try
+     * again. A plugin row now begins its install with the same watch.
+     */
+    @Test
+    public void pluginRow_permissionOff_allowScreenFirst_thenOneHandOver() {
+        InstallWatch w = new InstallWatch();
+        assertEquals(Action.OPEN_SETTINGS, w.begin(0, false));
+        assertEquals(Action.HAND_OVER, w.tick(12 * SEC, true, true));
+        assertEquals(Action.NONE, w.tick(13 * SEC, true, true));
+    }
+
+    /** The 90 s case from the ATLAS owner's XCover6 Pro: the row says so at 60 s and never resets by itself. */
+    @Test
+    public void pluginRow_silentAndroid_saysSoAt60s_andNeverResets() {
+        InstallWatch w = new InstallWatch();
+        assertEquals(Action.HAND_OVER, w.begin(0, true));
+        assertEquals(Action.STALLED, w.tick(60 * SEC, true, true));
+        for (long t = 61 * SEC; t <= 180 * SEC; t += SEC)
+            assertEquals("at " + t, Action.NONE, w.tick(t, true, true));
+        assertTrue(w.isStalled());
+    }
+
+    @Test
+    public void stalledNotice_namesTheRowTheOperatorSees() {
+        assertEquals("Install did not finish. Tap Try again on the ATAK row.",
+                InstallWatch.stalledNotice("ATAK"));
+        assertEquals("Install did not finish. Tap Try again on the Weather row.",
+                InstallWatch.stalledNotice("Weather"));
+    }
+
+    @Test
+    public void allowNotice_saysInstall_notUpdate() {
+        String n = InstallWatch.allowNotice();
+        assertTrue(n, n.contains("install"));
+        assertFalse(n, n.contains("update"));
+    }
+
+    /**
+     * Nothing may hand a plugin file to Android without the watch. The old
+     * one-call path (download, verify, hand over, then a 90 s reset) is gone,
+     * so a plugin row cannot go back to it by accident.
+     */
+    @Test
+    public void noOneCallDownloadAndHandOver_remains() {
+        for (java.lang.reflect.Method m : ApkInstaller.class.getDeclaredMethods())
+            assertFalse("ApkInstaller." + m.getName() + " must not install without the watch",
+                    m.getName().equals("fetchAndInstall"));
+    }
 }
