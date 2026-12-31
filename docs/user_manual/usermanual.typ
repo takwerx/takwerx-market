@@ -3,7 +3,7 @@
 
 #show: userguide.with(
    plugin-name: "TAKwerx Market",
-   plugin-version: "1.14",
+   plugin-version: "1.15",
    platform: "ATAK",
    platform-version: "5.8.0",
 )
@@ -95,9 +95,10 @@ it to Android. The row shows the download as it happens.
   #image("04-android-update-dialog.jpg", width: 80%)
   #v(4pt)
   Android then asks you to confirm. That prompt is Android's own and cannot be
-  skipped: no app on your phone can install another one silently. On some
-  devices you are asked once to allow ATAK to install apps; allow it and you
-  will not be asked again.
+  skipped: no app on your phone can install another one silently. The first
+  time, the market opens Android's screen to allow installs from ATAK. Switch on
+  *Allow from this source*, then press Back; the install goes on by itself. If
+  an install does not finish, after about a minute the row offers *Try again*.
 
   Two things are checked before Android is ever asked. The download must match
   the fingerprint published in the catalog, so a truncated or altered file is

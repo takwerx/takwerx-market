@@ -1,11 +1,11 @@
 ATAK Plugin — TAKwerx Market
 
-**Download TAKwerx Market 1.14** (pick the one matching your ATAK-CIV version, sideload, then load it in ATAK's Plugins manager):
+**Download TAKwerx Market 1.15** (pick the one matching your ATAK-CIV version, sideload, then load it in ATAK's Plugins manager):
 
 - **ATAK-CIV 5.6:** https://github.com/takwerx/takwerx-market/releases/download/v1.14/ATAK-Plugin-TakwerxMarket-1.14--5.6.0-civ-release.apk
-- **ATAK-CIV 5.7:** https://github.com/takwerx/takwerx-market/releases/download/v1.14/ATAK-Plugin-TakwerxMarket-1.14--5.7.0-civ-release.apk
-- **ATAK-CIV 5.8:** https://github.com/takwerx/takwerx-market/releases/download/v1.14/ATAK-Plugin-TakwerxMarket-1.14--5.8.0-civ-release.apk
-- **ATAK-CIV 5.9:** https://github.com/takwerx/takwerx-market/releases/download/v1.14/ATAK-Plugin-TakwerxMarket-1.14--5.9.0-civ-release.apk
+- **ATAK-CIV 5.7:** https://github.com/takwerx/takwerx-market/releases/download/v1.15/ATAK-Plugin-TakwerxMarket-1.15--5.7.0-civ-release.apk
+- **ATAK-CIV 5.8:** https://github.com/takwerx/takwerx-market/releases/download/v1.15/ATAK-Plugin-TakwerxMarket-1.15--5.8.0-civ-release.apk
+- **ATAK-CIV 5.9:** https://github.com/takwerx/takwerx-market/releases/download/v1.15/ATAK-Plugin-TakwerxMarket-1.15--5.9.0-civ-release.apk
 
 All releases: https://github.com/takwerx/takwerx-market/releases
 
@@ -61,6 +61,18 @@ links at https://takwerx.github.io/takwerx-market/ (rebuilt from the live catalo
 
 _________________________________________________________________
 STATUS
+
+Version 1.15: a plugin install no longer stays on "Installing..." with no
+explanation. This happened on phones that did not yet allow ATAK to install apps,
+for example a locked-down kiosk phone: you tapped Install, Android asked for the
+permission, and after Allow and Back Android had dropped the install. The row
+said "Installing..." for about a minute and a half, then went back to "Install"
+with no message. Now the market opens the Allow screen first, waits until you are
+back in ATAK, and continues by itself. If an install does not finish, after 60
+seconds the row offers "Try again" and the status line names the row. Nothing is
+downloaded twice. "Update all" stops at an install that does not finish: tap Try
+again, then Update all. The ATAK row already worked this way since 1.10. ATAK-CIV
+5.6 stays on 1.14.
 
 Version 1.14: the market leaves a developer's own plugin build alone. On a
 development ATAK, a plugin you built and signed yourself used to get an Update
