@@ -92,13 +92,12 @@ it to Android. The row shows the download as it happens.
 #toolbox.side-by-side(columns: (4fr, 7fr))[
   #image("03-downloading.png", width: 92%)
 ][
-  #image("04-android-update-dialog.jpg", width: 80%)
+  #image("04-android-update-dialog.jpg", width: 72%)
   #v(4pt)
-  Android then asks you to confirm. That prompt is Android's own and cannot be
-  skipped: no app on your phone can install another one silently. The first
-  time, the market opens Android's screen to allow installs from ATAK. Switch on
-  *Allow from this source*, then press Back; the install goes on by itself. If
-  an install does not finish, after about a minute the row offers *Try again*.
+  Android then asks you to confirm; no app can skip that. The first time, the
+  market opens an Android screen: switch on *Allow from this source* and press
+  Back. If an install does not finish, after about a minute the row offers
+  *Try again*.
 
   Two things are checked before Android is ever asked. The download must match
   the fingerprint published in the catalog, so a truncated or altered file is
