@@ -50,11 +50,14 @@ final class InstallWatch {
     private boolean waitingForPermission;
     private boolean stalled;
     private long since;
+    /** ATAK was back in front, with the permission on, at the tick before. */
+    private boolean backAtLastTick;
 
     /** Start, or start over after Try again. */
     Action begin(long now, boolean canInstall) {
         since = now;
         stalled = false;
+        backAtLastTick = false;
         if (!canInstall) {
             waitingForPermission = true;
             return Action.OPEN_SETTINGS;
@@ -73,14 +76,21 @@ final class InstallWatch {
      * measured 2026-12-02): the hand-over would be lost without a trace, the
      * very failure this class exists to end. So the file goes over only once
      * the operator is back.
+     *
+     * <p>And one tick after that: ATAK has focus while the screen is still
+     * turning from the portrait Allow screen back to landscape. A hand-over
+     * then made Android restart its installer and ask a second time, "update
+     * this app?" (ops #3112, measured on ATAK 5.8, 2026-12-31).
      */
     Action tick(long now, boolean canInstall, boolean inFront) {
-        if (waitingForPermission && canInstall && inFront) {
+        boolean back = waitingForPermission && canInstall && inFront;
+        if (back && backAtLastTick) {
             waitingForPermission = false;
             stalled = false;
             since = now;
             return Action.HAND_OVER;
         }
+        backAtLastTick = back;
         if (!stalled && now - since >= STALL_MS) {
             stalled = true;
             return Action.STALLED;

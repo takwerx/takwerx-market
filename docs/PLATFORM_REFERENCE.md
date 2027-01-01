@@ -23,6 +23,12 @@ observation goes beyond it, both are kept.
   then is refused: logcat `ActivityTaskManager: Background activity launch
   blocked! ... callingUidHasAnyVisibleWindow: false` (result code 102). Hand the
   file over only once ATAK's window has focus again.
+- ✅ verified 2026-12-31 (tak-official emulator, ATAK 5.8.0.12, signed Market
+  1.15, ops #3112): focus is not enough. ATAK has focus while the screen still
+  turns from the portrait Allow screen to landscape (about 0.6 s after Back). A
+  hand-over in that time made Android relaunch `InstallStaging`, open two
+  `PackageInstallerActivity` screens, and ask a second time "Do you want to
+  update this app?". The Market waits for one more one-second check.
 - Since Market 1.15, plugin rows use the same install watch as the ATAK row
   (`InstallWatch`), so both ask for the permission before the file is handed over.
 - Not verified: Samsung's installer (Galaxy Tab Active 4/5) and Android 12 to 14.
