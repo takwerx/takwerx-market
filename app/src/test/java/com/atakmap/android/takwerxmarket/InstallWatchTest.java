@@ -46,6 +46,7 @@ public class InstallWatchTest {
         InstallWatch w = new InstallWatch();
         assertEquals(Action.OPEN_SETTINGS, w.begin(0, false));
         assertEquals(Action.NONE, w.tick(8 * SEC, false, true));
+        assertEquals(Action.NONE, w.tick(9 * SEC, true, true));
         assertEquals(Action.HAND_OVER, w.tick(10 * SEC, true, true));
         // Not a second time.
         assertEquals(Action.NONE, w.tick(11 * SEC, true, true));
@@ -65,8 +66,42 @@ public class InstallWatchTest {
         assertEquals(Action.OPEN_SETTINGS, w.begin(0, false));
         assertEquals(Action.NONE, w.tick(5 * SEC, true, false));
         assertEquals(Action.NONE, w.tick(6 * SEC, true, false));
-        assertEquals(Action.HAND_OVER, w.tick(7 * SEC, true, true));
-        assertEquals(Action.NONE, w.tick(8 * SEC, true, true));
+        assertEquals(Action.NONE, w.tick(7 * SEC, true, true));
+        assertEquals(Action.HAND_OVER, w.tick(8 * SEC, true, true));
+        assertEquals(Action.NONE, w.tick(9 * SEC, true, true));
+    }
+
+    /**
+     * ops #3112: ATAK is back but the screen is still turning from portrait to
+     * landscape. A hand-over then made Android restart its installer and ask a
+     * second time.
+     */
+    @Test
+    public void permissionAllowed_waitsOneMoreCheckForTheScreenToSettle() {
+        InstallWatch w = new InstallWatch();
+        w.begin(0, false);
+        assertEquals(Action.NONE, w.tick(5 * SEC, true, true));
+        assertEquals(Action.HAND_OVER, w.tick(6 * SEC, true, true));
+    }
+
+    @Test
+    public void atakLeavingTheFront_startsTheSettleWaitAgain() {
+        InstallWatch w = new InstallWatch();
+        w.begin(0, false);
+        assertEquals(Action.NONE, w.tick(5 * SEC, true, true));
+        assertEquals(Action.NONE, w.tick(6 * SEC, true, false));
+        assertEquals(Action.NONE, w.tick(7 * SEC, true, true));
+        assertEquals(Action.HAND_OVER, w.tick(8 * SEC, true, true));
+    }
+
+    @Test
+    public void tryAgain_forgetsAnEarlierSettleCheck() {
+        InstallWatch w = new InstallWatch();
+        w.begin(0, false);
+        assertEquals(Action.NONE, w.tick(5 * SEC, true, true));
+        assertEquals(Action.OPEN_SETTINGS, w.begin(6 * SEC, false));
+        assertEquals(Action.NONE, w.tick(7 * SEC, true, true));
+        assertEquals(Action.HAND_OVER, w.tick(8 * SEC, true, true));
     }
 
     @Test
@@ -112,7 +147,8 @@ public class InstallWatchTest {
         // The notice is not the end: Allow at 90 s still starts the install.
         assertTrue(w.needsPolling());
         assertEquals(Action.NONE, w.tick(75 * SEC, false, true));
-        assertEquals(Action.HAND_OVER, w.tick(90 * SEC, true, true));
+        assertEquals(Action.NONE, w.tick(90 * SEC, true, true));
+        assertEquals(Action.HAND_OVER, w.tick(91 * SEC, true, true));
         assertFalse(w.isStalled());
     }
 
@@ -158,6 +194,7 @@ public class InstallWatchTest {
     public void pluginRow_permissionOff_allowScreenFirst_thenOneHandOver() {
         InstallWatch w = new InstallWatch();
         assertEquals(Action.OPEN_SETTINGS, w.begin(0, false));
+        assertEquals(Action.NONE, w.tick(11 * SEC, true, true));
         assertEquals(Action.HAND_OVER, w.tick(12 * SEC, true, true));
         assertEquals(Action.NONE, w.tick(13 * SEC, true, true));
     }
